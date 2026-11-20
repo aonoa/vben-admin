@@ -7,7 +7,7 @@ const props = defineProps<TooltipProviderProps>();
 </script>
 
 <template>
-  <TooltipProvider v-bind="props">
-    <slot></slot>
+  <TooltipProvider v-bind="props" data-slot="tooltip-provider">
+    <slot />
   </TooltipProvider>
 </template>

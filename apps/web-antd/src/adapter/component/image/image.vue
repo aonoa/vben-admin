@@ -24,8 +24,7 @@ const mValue = useVModel(props, 'value', emits, {
   passive: true,
 });
 const customRequest = (e: any) => {
-  props
-    ?.uploadApi({
+  props.uploadApi?.({
       file: e.file,
     })
     .then((data: any) => {

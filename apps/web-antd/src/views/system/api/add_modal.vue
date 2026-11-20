@@ -5,6 +5,8 @@ import { ref } from 'vue';
 
 import { useVbenModal } from '@vben/common-ui';
 
+import type { VbenFormProps } from '#/adapter/form';
+
 import { useVbenForm } from '#/adapter/form';
 import { AddApi, UpdateApi } from '#/api/system/api';
 
@@ -17,9 +19,12 @@ defineOptions({
 const emit = defineEmits(['success']);
 const id = ref();
 
-const [Form, formApi] = useVbenForm({
+type ApiSubmitValues = Omit<ApiListItem, 'id'>;
+type ApiFormValues = ApiSubmitValues & { path: string };
+
+const [Form, formApi] = useVbenForm<ApiFormValues, ApiSubmitValues>({
   showDefaultActions: false,
-  ...formSchemas,
+  ...(formSchemas as VbenFormProps<ApiFormValues, ApiSubmitValues>),
 });
 
 function isPlainEmptyObject(obj: unknown): obj is Record<string, never> {
@@ -31,7 +36,7 @@ function isPlainEmptyObject(obj: unknown): obj is Record<string, never> {
   );
 }
 
-const [Modal, modalApi] = useVbenModal({
+const [Modal, modalApi] = useVbenModal<ApiListItem>({
   fullscreenButton: false,
   destroyOnClose: true,
   onCancel() {
@@ -43,8 +48,9 @@ const [Modal, modalApi] = useVbenModal({
       modalApi.lock();
       const data = await formApi.getValues();
       try {
-        data.method = data.path.split(':')[0];
-        data.path = data.path.split(':')[1];
+        const [method = '', path = ''] = data.path.split(':');
+        data.method = method;
+        data.path = path;
         await (id.value ? UpdateApi(id.value, data) : AddApi(data));
         modalApi.close();
         emit('success');
@@ -55,9 +61,12 @@ const [Modal, modalApi] = useVbenModal({
   },
   onOpenChange(isOpen: boolean) {
     if (isOpen) {
-      const data = modalApi.getData<ApiListItem>();
+      const data = modalApi.getData();
+      if (!data) return;
       if (isPlainEmptyObject(data)) {
         modalApi.setState({ title: '添加API' });
+        formApi.reset();
+        id.value = undefined;
       } else {
         modalApi.setState({ title: '编辑API' });
         formApi.setValues(

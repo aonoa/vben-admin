@@ -11,10 +11,10 @@
 ## Current State
 
 - Branch: `main`
-- Baseline commit: `f573228bb1f55a30999e651962281899ff7e4189`
+- Baseline commit: `015d90a23668e409a1d888d903266a275e873984`
 - Remotes: `origin` points to `git@github.com:aonoa/vben-admin.git`; `up` points to upstream `vbenjs/vue-vben-admin`
 - Worktree: single worktree at the repo root
-- Git status: dirty working tree with broad in-flight edits and an unresolved `pnpm-lock.yaml` merge
+- Git status: clean working tree on `main`
 - Version line: this document describes the frontend on `main`; the microservice frontend lives on the separate `monorepo` branch.
 
 ## Sibling Version Line

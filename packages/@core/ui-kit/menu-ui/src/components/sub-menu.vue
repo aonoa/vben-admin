@@ -54,7 +54,7 @@ const opened = computed(() => {
   return rootMenu?.openedMenus.includes(props.path);
 });
 const isTopLevelMenuSubmenu = computed(
-  () => parentMenu.value?.type.name === 'Menu',
+  () => parentMenu.value?.type.name === 'MenuUI',
 );
 const mode = computed(() => rootMenu?.props.mode ?? 'vertical');
 const rounded = computed(() => rootMenu?.props.rounded);
@@ -227,7 +227,7 @@ onBeforeUnmount(() => {
             @click.stop="handleClick"
           >
             <template #title>
-              <slot name="title"></slot>
+              <slot name="title" />
             </template>
           </SubMenuContent>
         </template>
@@ -241,7 +241,7 @@ onBeforeUnmount(() => {
             :class="[nsMenu.b(), is('rounded', rounded)]"
             :style="subMenuStyle"
           >
-            <slot></slot>
+            <slot />
           </ul>
         </div>
       </VbenHoverCard>
@@ -257,9 +257,9 @@ onBeforeUnmount(() => {
         :path="path"
         @click.stop="handleClick"
       >
-        <slot name="content"></slot>
+        <slot name="content" />
         <template #title>
-          <slot name="title"></slot>
+          <slot name="title" />
         </template>
       </SubMenuContent>
       <CollapseTransition>
@@ -268,7 +268,7 @@ onBeforeUnmount(() => {
           :class="[nsMenu.b(), is('rounded', rounded)]"
           :style="subMenuStyle"
         >
-          <slot></slot>
+          <slot />
         </ul>
       </CollapseTransition>
     </template>

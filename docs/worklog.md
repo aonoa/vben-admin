@@ -45,3 +45,12 @@
 - Recorded the follow-up backend schema cleanup that physically removed the legacy audience columns; no further frontend code change was required because the page already operates in all-user-only mode.
 - Synced the paired backend OpenAPI/client regeneration after removing `receiverType` and `receiverIds` from the site-message proto contract.
 - Removed the last handwritten wrapper and manager-page references to the deleted audience fields, so the frontend now treats site-message delivery as all-user-only end to end.
+
+## 2026-11-20
+
+- Fetched upstream `vbenjs/vue-vben-admin` into `up/main` and merged `up/main` into `main` at `e726bc9`, preserving the local `/basic-api/*`, dual-token refresh, handwritten site-message API, Copilot/Live2D, and generated-client adaptations.
+- Merged upstream's `BasicUserInfo` typing and i18n request-language changes; kept local role normalization and `responseReturn: 'body'` for the generated API client.
+- Added the local `**/generated/**` lint ignore to upstream's `oxlintIgnorePatterns` export and kept the local `code-workspace` pre-commit hook alongside upstream's new lint/typecheck jobs.
+- Updated local AI Copilot, dashboard charts, system forms, and generated request client for upstream form/modal generics, echarts options, ant-design-x timestamps, and nullable API path handling.
+- Unified role generation in all apps and playground to consume normalized `userStore.userRoles` instead of raw backend role objects.
+- Verification: `pnpm install --no-frozen-lockfile`, `pnpm check:type` (46/46), `pnpm run build:antd`, targeted Vitest (7/7), `pnpm check:dep`; `pnpm check:circular` reports upstream form-ui/vxe-table cycles, and pre-commit stylelint currently rejects upstream Tailwind `@apply` utilities via `at-rule-prelude-no-invalid`.

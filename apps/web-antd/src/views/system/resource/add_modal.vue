@@ -5,6 +5,8 @@ import { ref } from 'vue';
 
 import { useVbenModal } from '@vben/common-ui';
 
+import type { VbenFormProps } from '#/adapter/form';
+
 import { useVbenForm } from '#/adapter/form';
 import { AddResource, UpdateResource } from '#/api/system/resource';
 
@@ -17,9 +19,17 @@ defineOptions({
 const emit = defineEmits(['success']);
 const id = ref();
 
-const [Form, formApi] = useVbenForm({
+type ResourceSubmitValues = Omit<ResourceListItem, 'id'>;
+
+const [Form, formApi] = useVbenForm<
+  ResourceSubmitValues,
+  ResourceSubmitValues
+>({
   showDefaultActions: false,
-  ...formSchemas,
+  ...(formSchemas as VbenFormProps<
+    ResourceSubmitValues,
+    ResourceSubmitValues
+  >),
 });
 
 function isPlainEmptyObject(obj: unknown): obj is Record<string, never> {
@@ -31,7 +41,7 @@ function isPlainEmptyObject(obj: unknown): obj is Record<string, never> {
   );
 }
 
-const [Modal, modalApi] = useVbenModal({
+const [Modal, modalApi] = useVbenModal<ResourceListItem>({
   fullscreenButton: false,
   destroyOnClose: true,
   onCancel() {
@@ -53,9 +63,12 @@ const [Modal, modalApi] = useVbenModal({
   },
   onOpenChange(isOpen: boolean) {
     if (isOpen) {
-      const data = modalApi.getData<ResourceListItem>();
+      const data = modalApi.getData();
+      if (!data) return;
       if (isPlainEmptyObject(data)) {
         modalApi.setState({ title: '添加资源' });
+        formApi.reset();
+        id.value = undefined;
       } else {
         modalApi.setState({ title: '编辑资源' });
         formApi.setValues(data, false);

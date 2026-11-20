@@ -12,7 +12,7 @@ withDefaults(defineProps<{ disabled?: boolean; items?: SelectOption[] }>(), {
   items: () => [],
 });
 
-const modelValue = defineModel<string>();
+const modelValue = defineModel<string | undefined>({ default: undefined });
 </script>
 
 <template>
@@ -24,7 +24,7 @@ const modelValue = defineModel<string>();
     disabled
   >
     <span class="text-sm">
-      <slot></slot>
+      <slot />
     </span>
     <ToggleGroup
       v-model="modelValue"

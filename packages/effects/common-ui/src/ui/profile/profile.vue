@@ -22,7 +22,9 @@ withDefaults(defineProps<Props>(), {
   tabs: () => [],
 });
 
-const tabsValue = defineModel<string>('modelValue');
+const tabsValue = defineModel<string | undefined>('modelValue', {
+  default: undefined,
+});
 </script>
 <template>
   <Page auto-content-height>
@@ -55,7 +57,7 @@ const tabsValue = defineModel<string>('modelValue');
         </Tabs>
       </Card>
       <Card class="ml-4 w-5/6 flex-auto p-8">
-        <slot name="content"></slot>
+        <slot name="content" />
       </Card>
     </div>
   </Page>

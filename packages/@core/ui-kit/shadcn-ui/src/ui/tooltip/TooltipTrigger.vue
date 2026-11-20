@@ -7,7 +7,7 @@ const props = defineProps<TooltipTriggerProps>();
 </script>
 
 <template>
-  <TooltipTrigger v-bind="props">
-    <slot></slot>
+  <TooltipTrigger v-bind="props" data-slot="tooltip-trigger">
+    <slot />
   </TooltipTrigger>
 </template>

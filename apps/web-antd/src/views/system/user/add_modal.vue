@@ -5,6 +5,8 @@ import { ref } from 'vue';
 
 import { useVbenModal } from '@vben/common-ui';
 
+import type { VbenFormProps } from '#/adapter/form';
+
 import { useVbenForm } from '#/adapter/form';
 import { AddUser, UpdateUser } from '#/api';
 
@@ -17,9 +19,11 @@ defineOptions({
 const emit = defineEmits(['success']);
 const id = ref();
 
-const [Form, formApi] = useVbenForm({
+type UserSubmitValues = Omit<UserListItem, 'id'>;
+
+const [Form, formApi] = useVbenForm<UserSubmitValues, UserSubmitValues>({
   showDefaultActions: false,
-  ...formSchemas,
+  ...(formSchemas as VbenFormProps<UserSubmitValues, UserSubmitValues>),
 });
 
 function isPlainEmptyObject(obj: unknown): obj is Record<string, never> {
@@ -31,7 +35,7 @@ function isPlainEmptyObject(obj: unknown): obj is Record<string, never> {
   );
 }
 
-const [Modal, modalApi] = useVbenModal({
+const [Modal, modalApi] = useVbenModal<UserListItem>({
   fullscreenButton: false,
   destroyOnClose: true,
   onCancel() {
@@ -53,9 +57,12 @@ const [Modal, modalApi] = useVbenModal({
   },
   onOpenChange(isOpen: boolean) {
     if (isOpen) {
-      const data = modalApi.getData<UserListItem>();
+      const data = modalApi.getData();
+      if (!data) return;
       if (isPlainEmptyObject(data)) {
         modalApi.setState({ title: '添加用户' });
+        formApi.reset();
+        id.value = undefined;
       } else {
         modalApi.setState({ title: '编辑用户' });
         // 这里可能需要过滤

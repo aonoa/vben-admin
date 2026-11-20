@@ -43,18 +43,20 @@ const close = () => {
   open.value = false;
 };
 
-const handleViewAll = () => {
+function handleViewAll() {
   emit('viewAll');
   close();
-};
+}
 
-const handleMakeAll = () => {
+function handleMakeAll() {
   emit('makeAll');
-};
+}
 
-const handleClear = () => {
+function handleClear() {
   emit('clear');
-};
+}
+
+defineExpose({ toggle });
 </script>
 <template>
   <VbenPopover v-model:open="open" content-class="relative right-2 w-90 p-0">
@@ -63,7 +65,7 @@ const handleClear = () => {
         <VbenIconButton class="bell-button relative text-foreground">
           <span
             v-if="dot"
-            class="absolute top-0.5 right-0.5 size-2 rounded-sm bg-primary"
+            class="absolute top-0.5 right-0.5 size-2 rounded-full bg-primary"
           ></span>
           <Bell class="size-4" />
         </VbenIconButton>
@@ -115,7 +117,7 @@ const handleClear = () => {
                   class="absolute top-1/2 right-3 flex -translate-y-1/2 flex-row gap-1"
                 >
                   <slot name="action" :item="item">
-                    <slot name="action-prepend" :item="item"></slot>
+                    <slot name="action-prepend" :item="item" />
                     <VbenIconButton
                       v-if="!item.isRead"
                       size="xs"
@@ -136,7 +138,7 @@ const handleClear = () => {
                     >
                       <CircleX class="size-4" />
                     </VbenIconButton>
-                    <slot name="action-append" :item="item"></slot>
+                    <slot name="action-append" :item="item" />
                   </slot>
                 </div>
               </slot>

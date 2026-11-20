@@ -174,8 +174,9 @@ const getUrl = (config: OpenAPIConfig, options: ApiRequestOptions): string => {
   const path = options.url
     .replace('{api-version}', config.VERSION)
     .replaceAll(/{(.*?)}/g, (substring: string, group: string) => {
-      if (Object.prototype.hasOwnProperty.call(options.path, group)) {
-        return encoder(String(options.path[group]));
+      const pathParams = options.path;
+      if (pathParams && Object.prototype.hasOwnProperty.call(pathParams, group)) {
+        return encoder(String(pathParams[group]));
       }
       return substring;
     });

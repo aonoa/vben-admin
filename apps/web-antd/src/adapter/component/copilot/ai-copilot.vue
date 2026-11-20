@@ -29,7 +29,7 @@ interface MessageItem {
   id: string;
   role: 'assistant' | 'user';
   content: string;
-  timestamp: number;
+  timestamp: string;
 }
 
 // 组件名称
@@ -47,7 +47,7 @@ const messages = ref<MessageItem[]>([
     role: 'assistant',
     content:
       'Based on Ant Design, AI product interface solution, create a better intelligent vision~',
-    timestamp: Date.now(),
+    timestamp: new Date().toISOString(),
   },
 ]);
 
@@ -115,6 +115,7 @@ const handleTouchMove = (e: TouchEvent) => {
 
   animationFrameId = requestAnimationFrame(() => {
     const touch = e.touches[0];
+    if (!touch) return;
 
     // 计算新位置
     const x = touch.clientX - offset.x;
@@ -174,6 +175,7 @@ const startDrag = (e: MouseEvent | TouchEvent) => {
     e.preventDefault();
   } else {
     const touch = e.touches[0];
+    if (!touch) return;
     clientX = touch.clientX;
     clientY = touch.clientY;
     e.preventDefault();
@@ -202,7 +204,7 @@ const sendMessage = async () => {
     id: `msg_${Date.now()}_user`,
     role: 'user',
     content,
-    timestamp: Date.now(),
+    timestamp: new Date().toISOString(),
   };
   messages.value.push(userMessage);
   inputMessage.value = '';
@@ -222,7 +224,7 @@ const generateAIResponse = async (question: string): Promise<void> => {
     id: loadingMessageId,
     role: 'assistant',
     content: 'Thinking...',
-    timestamp: Date.now(),
+    timestamp: new Date().toISOString(),
   });
 
   // let response = '';

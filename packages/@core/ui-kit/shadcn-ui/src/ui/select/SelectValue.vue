@@ -7,7 +7,7 @@ const props = defineProps<SelectValueProps>();
 </script>
 
 <template>
-  <SelectValue v-bind="props">
-    <slot></slot>
+  <SelectValue data-slot="select-value" v-bind="props">
+    <slot />
   </SelectValue>
 </template>

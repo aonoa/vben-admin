@@ -29,15 +29,15 @@ withDefaults(defineProps<Props>(), {
   <TooltipProvider :delay-duration="delayDuration">
     <Tooltip>
       <TooltipTrigger as-child tabindex="-1">
-        <slot name="trigger"></slot>
+        <slot name="trigger" />
       </TooltipTrigger>
       <TooltipContent
         :class="contentClass"
         :side="side"
         :style="contentStyle"
-        class="side-content bg-accent text-popover-foreground rounded-md"
+        class="bg-accent text-popover-foreground rounded-md"
       >
-        <slot></slot>
+        <slot />
       </TooltipContent>
     </Tooltip>
   </TooltipProvider>

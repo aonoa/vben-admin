@@ -23,8 +23,8 @@ const style = computed((): CSSProperties => {
 <template>
   <section
     :style="style"
-    class="flex w-full border-b border-border bg-background transition-all"
+    class="flex w-full border-b border-border bg-background transition-colors duration-200"
   >
-    <slot></slot>
+    <slot />
   </section>
 </template>

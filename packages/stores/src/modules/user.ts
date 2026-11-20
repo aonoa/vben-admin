@@ -1,36 +1,6 @@
+import type { BasicUserInfo } from '@vben-core/typings';
+
 import { acceptHMRUpdate, defineStore } from 'pinia';
-
-interface RoleInfoLike {
-  role?: string;
-  roleName?: string;
-  value?: string;
-}
-
-type BasicUserRole = RoleInfoLike | string;
-
-interface BasicUserInfo {
-  [key: string]: any;
-  /**
-   * 头像
-   */
-  avatar: string;
-  /**
-   * 用户昵称
-   */
-  realName: string;
-  /**
-   * 用户角色
-   */
-  roles?: BasicUserRole[];
-  /**
-   * 用户id
-   */
-  userId: string;
-  /**
-   * 用户名
-   */
-  username: string;
-}
 
 interface AccessState {
   /**
@@ -43,20 +13,24 @@ interface AccessState {
   userRoles: string[];
 }
 
-function normalizeUserRoles(
-  roles?: BasicUserInfo['roles'] | BasicUserRole | null,
-) {
-  const roleList = Array.isArray(roles) ? roles : (roles ? [roles] : []);
+function normalizeUserRoles(roles?: BasicUserInfo['roles'] | null) {
+  let roleList: Array<NonNullable<BasicUserInfo['roles']>[number]> = [];
+  if (Array.isArray(roles)) {
+    roleList = roles;
+  } else if (roles) {
+    roleList = [roles];
+  }
 
   return roleList
-    .map((role) =>
-      typeof role === 'string'
-        ? role.trim().toLowerCase()
-        : String(role?.value ?? role?.roleName ?? role?.role ?? '')
-            .trim()
-            .toLowerCase(),
-    )
-    .filter(Boolean);
+    .map((role) => {
+      if (typeof role === 'string') {
+        return role.trim().toLowerCase();
+      }
+      return (role?.value ?? role?.roleName ?? role?.role ?? '')
+        .trim()
+        .toLowerCase();
+    })
+    .filter((role) => role.length > 0);
 }
 
 /**

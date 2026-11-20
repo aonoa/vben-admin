@@ -24,7 +24,9 @@ const emits = defineEmits(['success']);
 
 const formData = ref<SystemRoleApi.SystemRole>();
 
-const [Form, formApi] = useVbenForm({
+type RoleSubmitValues = Omit<SystemRoleApi.SystemRole, 'id'>;
+
+const [Form, formApi] = useVbenForm<RoleSubmitValues>({
   schema: useFormSchema(),
   showDefaultActions: false,
 });
@@ -36,7 +38,7 @@ const api_permissions = ref<DataNode[]>([]);
 const api_loadingPermissions = ref(false);
 
 const id = ref();
-const [Drawer, drawerApi] = useVbenDrawer({
+const [Drawer, drawerApi] = useVbenDrawer<SystemRoleApi.SystemRole>({
   async onConfirm() {
     const { valid } = await formApi.validate();
     if (!valid) return;
@@ -53,8 +55,8 @@ const [Drawer, drawerApi] = useVbenDrawer({
   },
   onOpenChange(isOpen) {
     if (isOpen) {
-      const data = drawerApi.getData<SystemRoleApi.SystemRole>();
-      formApi.resetForm();
+      const data = drawerApi.getData();
+      formApi.reset();
 
       if (permissions.value.length === 0) {
         loadPermissions();
@@ -71,6 +73,7 @@ const [Drawer, drawerApi] = useVbenDrawer({
           formApi.setValues(data);
         }, 500);
       } else {
+        formData.value = undefined;
         id.value = undefined;
       }
     }

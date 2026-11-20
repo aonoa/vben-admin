@@ -8,15 +8,14 @@ import type { ImageUploadOptions, VbenTiptapExtensionOptions } from './types';
 import { $t } from '@vben/locales';
 
 import { alert } from '@vben-core/popup-ui';
+import { getErrorMessage } from '@vben-core/shared/utils';
 
-import Document from '@tiptap/extension-document';
 import Highlight from '@tiptap/extension-highlight';
 import Image from '@tiptap/extension-image';
 import Link from '@tiptap/extension-link';
 import Placeholder from '@tiptap/extension-placeholder';
 import TextAlign from '@tiptap/extension-text-align';
 import { Color, TextStyle } from '@tiptap/extension-text-style';
-import Underline from '@tiptap/extension-underline';
 import { Plugin, PluginKey } from '@tiptap/pm/state';
 import StarterKit from '@tiptap/starter-kit';
 
@@ -51,8 +50,9 @@ function handleUploadError(error: unknown, options: ImageUploadOptions): void {
   if (options.onUploadError) {
     options.onUploadError(error);
   } else {
-    const message = error instanceof Error ? error.message : String(error);
-    alert(message, $t('ui.tiptap.upload.uploadFailed')).catch(() => {});
+    alert(getErrorMessage(error), $t('ui.tiptap.upload.uploadFailed')).catch(
+      () => {},
+    );
   }
 }
 
@@ -68,6 +68,7 @@ function findPlaceholderPos(doc: ProseMirrorNode, blobUrl: string): number {
       found = offset;
       return false;
     }
+    return true;
   });
   return found;
 }
@@ -265,7 +266,7 @@ function createCustomImage(
 
             return true;
           },
-        } as any;
+        };
       };
     },
 
@@ -405,13 +406,12 @@ export function createDefaultTiptapExtensions(
   options: VbenTiptapExtensionOptions = {},
 ): Extensions {
   return [
-    Document,
     StarterKit.configure({
       heading: {
         levels: [1, 2, 3, 4],
       },
+      link: false,
     }),
-    Underline,
     TextAlign.configure({
       types: ['heading', 'paragraph'],
     }),

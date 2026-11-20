@@ -28,7 +28,7 @@ withDefaults(
   },
 );
 
-const inputValue = defineModel<string[]>();
+const inputValue = defineModel<string[] | undefined>({ default: undefined });
 
 const slots = useSlots();
 </script>
@@ -42,13 +42,13 @@ const slots = useSlots();
     class="my-1 flex w-full items-center justify-between rounded-md px-2 py-1"
   >
     <span class="flex items-center text-sm">
-      <slot></slot>
+      <slot />
 
       <VbenTooltip v-if="slots.tip" side="bottom">
         <template #trigger>
           <CircleHelp class="ml-1 size-3 cursor-help" />
         </template>
-        <slot name="tip"></slot>
+        <slot name="tip" />
       </VbenTooltip>
     </span>
     <VbenCheckButtonGroup
