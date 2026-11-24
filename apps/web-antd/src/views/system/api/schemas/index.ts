@@ -2,7 +2,10 @@ import type { VbenFormProps } from '#/adapter/form';
 import type { VxeGridProps } from '#/adapter/vxe-table';
 import type { GetWalkRouteReply } from '#/api/system/api';
 
-import { GetWalkRoute } from '#/api/system/api';
+import { getPopupContainer } from '@vben/utils';
+
+import { GetWalkRouteCached } from '#/api/system/api';
+import { getServiceRegistryList } from '#/api/system/platform';
 
 export const formOptions: VbenFormProps = {
   wrapperClass: 'grid-cols-8',
@@ -29,17 +32,24 @@ export const formOptions: VbenFormProps = {
         filterOption: true,
         optionFilterProp: 'label',
         placeholder: '请选择',
+        getPopupContainer,
+        listHeight: 320,
+        listItemHeight: 32,
+        virtual: true,
         // 菜单接口转options格式
         afterFetch: (data: GetWalkRouteReply) => {
-          return (
-            data?.items?.map((item: any) => ({
-              label: item.url,
-              value: item.url,
-            })) ?? []
-          );
+          // 同一路径可能对应多个方法，查询只按路径过滤，按 URL 去重
+          const urls = new Set<string>();
+          return (data?.items ?? []).flatMap((item: any) => {
+            if (!item.url || urls.has(item.url)) {
+              return [];
+            }
+            urls.add(item.url);
+            return [{ label: item.url, value: item.url }];
+          });
         },
         // 菜单接口
-        api: GetWalkRoute,
+        api: GetWalkRouteCached,
       },
       formItemClass: 'col-span-2',
       fieldName: 'path',
@@ -133,75 +143,117 @@ export const gridSchemas: VxeGridProps<any> = {
   showOverflow: false,
 };
 
-export const formSchemas: VbenFormProps = {
-  schema: [
-    {
-      component: 'Input',
-      componentProps: {
-        placeholder: '请输入',
-      },
-      formItemClass: 'col-span-5',
-      fieldName: 'description',
-      label: '描述',
-    },
-    {
-      component: 'Input',
-      componentProps: {
-        placeholder: '请输入',
-      },
-      formItemClass: 'col-span-5',
-      fieldName: 'module',
-      label: '所属模块',
-    },
-    {
-      component: 'Input',
-      componentProps: {
-        placeholder: '请输入',
-      },
-      formItemClass: 'col-span-5',
-      fieldName: 'moduleDescription',
-      label: '模块描述',
-    },
-    {
-      // 组件需要在 #/adapter.ts内注册，并加上类型
-      component: 'ApiSelect',
-      // 对应组件的参数
-      componentProps: {
-        class: 'w-full',
-        allowClear: true,
-        showSearch: true,
-        filterOption: true,
-        optionFilterProp: 'label',
-        placeholder: '请选择',
-        // 菜单接口转options格式
-        afterFetch: (data: GetWalkRouteReply) => {
-          return (
-            data?.items?.map((item: any) => ({
-              label: `${item.method}  ${item.url}`,
-              value: `${item.method}:${item.url}`,
-            })) ?? []
-          );
+export function createApiFormSchemas(
+  onServiceChange?: (serviceCode: string, serviceName: string) => void,
+): VbenFormProps {
+  return {
+    schema: [
+      {
+        component: 'Input',
+        componentProps: {
+          placeholder: '请输入',
         },
-        // 菜单接口
-        api: GetWalkRoute,
+        formItemClass: 'col-span-5',
+        fieldName: 'description',
+        label: '描述',
       },
-      formItemClass: 'col-span-5',
-      fieldName: 'path',
-      label: '路径',
-      rules: 'required',
-    },
-    {
-      component: 'Input',
-      componentProps: {
-        placeholder: '请输入',
+      {
+        component: 'ApiSelect',
+        componentProps: {
+          class: 'w-full',
+          allowClear: true,
+          showSearch: true,
+          filterOption: true,
+          optionFilterProp: 'label',
+          placeholder: '请选择服务',
+          api: getServiceRegistryList,
+          afterFetch: (
+            data: Awaited<ReturnType<typeof getServiceRegistryList>>,
+          ) => {
+            return (data?.items ?? []).map((item) => ({
+              label: item.serviceName || item.serviceCode || '',
+              value: item.serviceCode || '',
+            }));
+          },
+        },
+        formItemClass: 'col-span-5',
+        fieldName: 'module',
+        label: '所属模块',
       },
-      formItemClass: 'col-span-5',
-      fieldName: 'resourcesGroup',
-      label: '资源组',
-      rules: 'required',
+      {
+        component: 'Input',
+        componentProps: {
+          placeholder: '请输入',
+        },
+        formItemClass: 'col-span-5',
+        fieldName: 'moduleDescription',
+        label: '模块描述',
+      },
+      {
+        // 组件需要在 #/adapter.ts内注册，并加上类型
+        component: 'ApiSelect',
+        // 对应组件的参数
+        componentProps: {
+          class: 'w-full',
+          allowClear: true,
+          showSearch: true,
+          filterOption: true,
+          optionFilterProp: 'label',
+          placeholder: '请选择',
+          getPopupContainer,
+          listHeight: 320,
+          listItemHeight: 32,
+          virtual: true,
+          // 菜单接口转options格式
+          afterFetch: (data: GetWalkRouteReply) => {
+            return (
+              data?.items?.map((item: any) => ({
+                label: `${item.method}  ${item.url}`,
+                value: `${item.method}:${item.url}`,
+              })) ?? []
+            );
+          },
+          // 菜单接口
+          api: GetWalkRouteCached,
+        },
+        formItemClass: 'col-span-5',
+        fieldName: 'path',
+        label: '路径',
+        rules: 'required',
+      },
+      {
+        component: 'Input',
+        componentProps: {
+          placeholder: '请输入',
+        },
+        formItemClass: 'col-span-5',
+        fieldName: 'resourcesGroup',
+        label: '资源组',
+        rules: 'required',
+      },
+    ],
+    showDefaultActions: false,
+    // 一共三列
+    wrapperClass: 'grid-cols-6',
+    handleValuesChange(values, fieldsChanged) {
+      if (!fieldsChanged.includes('module')) {
+        return;
+      }
+      const serviceCode = String(values.module ?? '');
+      if (!serviceCode) {
+        return;
+      }
+      void getServiceRegistryList().then((reply) => {
+        const service = reply.items.find(
+          (item) => item.serviceCode === serviceCode,
+        );
+        if (service?.serviceCode) {
+          onServiceChange?.(
+            service.serviceCode,
+            service.serviceName || service.serviceCode,
+          );
+        }
+      });
     },
-  ],
-  showDefaultActions: false,
-  // 一共三列
-  wrapperClass: 'grid-cols-6',
-};
+  };
+}

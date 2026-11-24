@@ -20,6 +20,7 @@ import type { api_admin_service_v1_GetSysMenuListReply } from '../models/api_adm
 import type { api_admin_service_v1_GetWalkRouteReply } from '../models/api_admin_service_v1_GetWalkRouteReply';
 import type { api_admin_service_v1_IsMenuNameExistsReply } from '../models/api_admin_service_v1_IsMenuNameExistsReply';
 import type { api_admin_service_v1_IsMenuPathExistsReply } from '../models/api_admin_service_v1_IsMenuPathExistsReply';
+import type { api_admin_service_v1_ListUnregisteredWalkRoutesReply } from '../models/api_admin_service_v1_ListUnregisteredWalkRoutesReply';
 import type { api_admin_service_v1_ListUserRoleBindingsReply } from '../models/api_admin_service_v1_ListUserRoleBindingsReply';
 import type { api_admin_service_v1_OrganizationItem } from '../models/api_admin_service_v1_OrganizationItem';
 import type { api_admin_service_v1_OrganizationPermissionCatalogReply } from '../models/api_admin_service_v1_OrganizationPermissionCatalogReply';
@@ -945,6 +946,16 @@ export class AdminServiceService {
     return __request(OpenAPI, {
       method: 'GET',
       url: '/admin-api/v1/walk-routes',
+    });
+  }
+  /**
+   * @returns api_admin_service_v1_ListUnregisteredWalkRoutesReply OK
+   * @throws ApiError
+   */
+  public static adminServiceListUnregisteredWalkRoutes(): CancelablePromise<api_admin_service_v1_ListUnregisteredWalkRoutesReply> {
+    return __request(OpenAPI, {
+      method: 'GET',
+      url: '/admin-api/v1/walk-routes/unregistered',
     });
   }
 }

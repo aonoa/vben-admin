@@ -3,2306 +3,2342 @@
 
 openapi: 3.0.3
 info:
-    title: ""
-    version: 0.0.1
+  title: ''
+  version: 0.0.1
 paths:
-    /admin-api/v1/apis:
-        get:
-            tags:
-                - AdminService
-            operationId: AdminService_GetApiList
-            parameters:
-                - name: currentPage
-                  in: query
-                  schema:
-                    type: string
-                - name: pageSize
-                  in: query
-                  schema:
-                    type: string
-                - name: path
-                  in: query
-                  schema:
-                    type: string
-                - name: description
-                  in: query
-                  schema:
-                    type: string
-                - name: method
-                  in: query
-                  schema:
-                    type: string
-                - name: resourcesGroup
-                  in: query
-                  schema:
-                    type: string
-            responses:
-                "200":
-                    description: OK
-                    content:
-                        application/json:
-                            schema:
-                                $ref: '#/components/schemas/api.admin.service.v1.GetApiListByPageReply'
-        post:
-            tags:
-                - AdminService
-            operationId: AdminService_AddApi
-            requestBody:
-                content:
-                    application/json:
-                        schema:
-                            $ref: '#/components/schemas/api.admin.service.v1.ApiListItem'
-                required: true
-            responses:
-                "200":
-                    description: OK
-                    content:
-                        application/json:
-                            schema:
-                                $ref: '#/components/schemas/api.admin.service.v1.ApiListItem'
-    /admin-api/v1/apis/{id}:
-        put:
-            tags:
-                - AdminService
-            operationId: AdminService_UpdateApi
-            parameters:
-                - name: id
-                  in: path
-                  required: true
-                  schema:
-                    type: string
-            requestBody:
-                content:
-                    application/json:
-                        schema:
-                            $ref: '#/components/schemas/api.admin.service.v1.ApiListItem'
-                required: true
-            responses:
-                "200":
-                    description: OK
-                    content:
-                        application/json:
-                            schema:
-                                $ref: '#/components/schemas/api.admin.service.v1.ApiListItem'
-        delete:
-            tags:
-                - AdminService
-            operationId: AdminService_DelApi
-            parameters:
-                - name: id
-                  in: path
-                  required: true
-                  schema:
-                    type: string
-            responses:
-                "200":
-                    description: OK
-                    content: {}
-    /admin-api/v1/depts:
-        get:
-            tags:
-                - AdminService
-            operationId: AdminService_GetDeptList
-            parameters:
-                - name: organizationId
-                  in: query
-                  schema:
-                    type: string
-            responses:
-                "200":
-                    description: OK
-                    content:
-                        application/json:
-                            schema:
-                                $ref: '#/components/schemas/api.admin.service.v1.GetDeptListReply'
-        post:
-            tags:
-                - AdminService
-            operationId: AdminService_AddDept
-            requestBody:
-                content:
-                    application/json:
-                        schema:
-                            $ref: '#/components/schemas/api.admin.service.v1.DeptListItem'
-                required: true
-            responses:
-                "200":
-                    description: OK
-                    content:
-                        application/json:
-                            schema:
-                                $ref: '#/components/schemas/api.admin.service.v1.DeptListItem'
-    /admin-api/v1/depts/{id}:
-        put:
-            tags:
-                - AdminService
-            operationId: AdminService_UpdateDept
-            parameters:
-                - name: id
-                  in: path
-                  required: true
-                  schema:
-                    type: string
-            requestBody:
-                content:
-                    application/json:
-                        schema:
-                            $ref: '#/components/schemas/api.admin.service.v1.DeptListItem'
-                required: true
-            responses:
-                "200":
-                    description: OK
-                    content:
-                        application/json:
-                            schema:
-                                $ref: '#/components/schemas/api.admin.service.v1.DeptListItem'
-        delete:
-            tags:
-                - AdminService
-            operationId: AdminService_DelDept
-            parameters:
-                - name: id
-                  in: path
-                  required: true
-                  schema:
-                    type: string
-            responses:
-                "200":
-                    description: OK
-                    content: {}
-    /admin-api/v1/logs:
-        get:
-            tags:
-                - AdminService
-            operationId: AdminService_GetSysLogList
-            parameters:
-                - name: currentPage
-                  in: query
-                  schema:
-                    type: string
-                - name: pageSize
-                  in: query
-                  schema:
-                    type: string
-                - name: userId
-                  in: query
-                  schema:
-                    type: string
-                - name: userName
-                  in: query
-                  schema:
-                    type: string
-                - name: isLogin
-                  in: query
-                  schema:
-                    type: boolean
-                - name: sessionId
-                  in: query
-                  schema:
-                    type: string
-                - name: method
-                  in: query
-                  schema:
-                    type: string
-                - name: path
-                  in: query
-                  schema:
-                    type: string
-                - name: requestTimeStart
-                  in: query
-                  schema:
-                    type: string
-                - name: requestTimeEnd
-                  in: query
-                  schema:
-                    type: string
-                - name: ipAddress
-                  in: query
-                  schema:
-                    type: string
-                - name: latency
-                  in: query
-                  schema:
-                    type: string
-                - name: resCode
-                  in: query
-                  schema:
-                    type: integer
-                    format: int32
-                - name: resStatus
-                  in: query
-                  schema:
-                    type: boolean
-            responses:
-                "200":
-                    description: OK
-                    content:
-                        application/json:
-                            schema:
-                                $ref: '#/components/schemas/api.admin.service.v1.GetSysLogListReply'
-    /admin-api/v1/logs/{id}:
-        get:
-            tags:
-                - AdminService
-            operationId: AdminService_GetSysLogInfo
-            parameters:
-                - name: id
-                  in: path
-                  required: true
-                  schema:
-                    type: string
-            responses:
-                "200":
-                    description: OK
-                    content:
-                        application/json:
-                            schema:
-                                $ref: '#/components/schemas/api.admin.service.v1.GetSysLogInfoReply'
-    /admin-api/v1/menus:
-        get:
-            tags:
-                - AdminService
-            operationId: AdminService_GetSysMenuList
-            parameters:
-                - name: menuName
-                  in: query
-                  schema:
-                    type: string
-                - name: status
-                  in: query
-                  schema:
-                    type: string
-            responses:
-                "200":
-                    description: OK
-                    content:
-                        application/json:
-                            schema:
-                                $ref: '#/components/schemas/api.admin.service.v1.GetSysMenuListReply'
-        post:
-            tags:
-                - AdminService
-            operationId: AdminService_CreateMenu
-            requestBody:
-                content:
-                    application/json:
-                        schema:
-                            $ref: '#/components/schemas/api.admin.service.v1.SysMenuListItem'
-                required: true
-            responses:
-                "200":
-                    description: OK
-                    content: {}
-    /admin-api/v1/menus/current:
-        get:
-            tags:
-                - AdminService
-            operationId: AdminService_GetCurrentUserMenus
-            responses:
-                "200":
-                    description: OK
-                    content:
-                        application/json:
-                            schema:
-                                $ref: '#/components/schemas/api.admin.service.v1.GetCurrentUserMenusReply'
-    /admin-api/v1/menus/name-exists:
-        get:
-            tags:
-                - AdminService
-            operationId: AdminService_IsMenuNameExists
-            parameters:
-                - name: id
-                  in: query
-                  schema:
-                    type: string
-                - name: name
-                  in: query
-                  schema:
-                    type: string
-            responses:
-                "200":
-                    description: OK
-                    content:
-                        application/json:
-                            schema:
-                                $ref: '#/components/schemas/api.admin.service.v1.IsMenuNameExistsReply'
-    /admin-api/v1/menus/path-exists:
-        get:
-            tags:
-                - AdminService
-            operationId: AdminService_IsMenuPathExists
-            parameters:
-                - name: id
-                  in: query
-                  schema:
-                    type: string
-                - name: path
-                  in: query
-                  schema:
-                    type: string
-            responses:
-                "200":
-                    description: OK
-                    content:
-                        application/json:
-                            schema:
-                                $ref: '#/components/schemas/api.admin.service.v1.IsMenuPathExistsReply'
-    /admin-api/v1/menus/{id}:
-        put:
-            tags:
-                - AdminService
-            operationId: AdminService_UpdateMenu
-            parameters:
-                - name: id
-                  in: path
-                  required: true
-                  schema:
-                    type: integer
-                    format: int32
-            requestBody:
-                content:
-                    application/json:
-                        schema:
-                            $ref: '#/components/schemas/api.admin.service.v1.SysMenuListItem'
-                required: true
-            responses:
-                "200":
-                    description: OK
-                    content: {}
-        delete:
-            tags:
-                - AdminService
-            operationId: AdminService_DeleteMenu
-            parameters:
-                - name: id
-                  in: path
-                  required: true
-                  schema:
-                    type: string
-            responses:
-                "200":
-                    description: OK
-                    content: {}
-    /admin-api/v1/my/current-organization:
-        put:
-            tags:
-                - AdminService
-            operationId: AdminService_SwitchCurrentOrganization
-            requestBody:
-                content:
-                    application/json:
-                        schema:
-                            $ref: '#/components/schemas/api.admin.service.v1.SwitchCurrentOrganizationRequest'
-                required: true
-            responses:
-                "200":
-                    description: OK
-                    content:
-                        application/json:
-                            schema:
-                                $ref: '#/components/schemas/api.admin.service.v1.CurrentOrganizationReply'
-    /admin-api/v1/my/organizations:
-        get:
-            tags:
-                - AdminService
-            operationId: AdminService_GetMyOrganizations
-            responses:
-                "200":
-                    description: OK
-                    content:
-                        application/json:
-                            schema:
-                                $ref: '#/components/schemas/api.admin.service.v1.GetMyOrganizationsReply'
-    /admin-api/v1/organizations:
-        get:
-            tags:
-                - AdminService
-            operationId: AdminService_GetOrganizationList
-            parameters:
-                - name: currentPage
-                  in: query
-                  schema:
-                    type: string
-                - name: pageSize
-                  in: query
-                  schema:
-                    type: string
-                - name: name
-                  in: query
-                  schema:
-                    type: string
-                - name: code
-                  in: query
-                  schema:
-                    type: string
-                - name: status
-                  in: query
-                  schema:
-                    type: integer
-                    format: int32
-            responses:
-                "200":
-                    description: OK
-                    content:
-                        application/json:
-                            schema:
-                                $ref: '#/components/schemas/api.admin.service.v1.GetOrganizationListReply'
-        post:
-            tags:
-                - AdminService
-            operationId: AdminService_AddOrganization
-            requestBody:
-                content:
-                    application/json:
-                        schema:
-                            $ref: '#/components/schemas/api.admin.service.v1.OrganizationItem'
-                required: true
-            responses:
-                "200":
-                    description: OK
-                    content:
-                        application/json:
-                            schema:
-                                $ref: '#/components/schemas/api.admin.service.v1.OrganizationItem'
-    /admin-api/v1/organizations/{id}:
-        put:
-            tags:
-                - AdminService
-            operationId: AdminService_UpdateOrganization
-            parameters:
-                - name: id
-                  in: path
-                  required: true
-                  schema:
-                    type: string
-            requestBody:
-                content:
-                    application/json:
-                        schema:
-                            $ref: '#/components/schemas/api.admin.service.v1.OrganizationItem'
-                required: true
-            responses:
-                "200":
-                    description: OK
-                    content:
-                        application/json:
-                            schema:
-                                $ref: '#/components/schemas/api.admin.service.v1.OrganizationItem'
-        delete:
-            tags:
-                - AdminService
-            operationId: AdminService_DelOrganization
-            parameters:
-                - name: id
-                  in: path
-                  required: true
-                  schema:
-                    type: string
-            responses:
-                "200":
-                    description: OK
-                    content: {}
-    /admin-api/v1/organizations/{organizationId}/members:
-        get:
-            tags:
-                - AdminService
-            operationId: AdminService_GetOrganizationMembers
-            parameters:
-                - name: organizationId
-                  in: path
-                  required: true
-                  schema:
-                    type: string
-            responses:
-                "200":
-                    description: OK
-                    content:
-                        application/json:
-                            schema:
-                                $ref: '#/components/schemas/api.admin.service.v1.GetOrganizationMembersReply'
-        put:
-            tags:
-                - AdminService
-            operationId: AdminService_SaveOrganizationMembers
-            parameters:
-                - name: organizationId
-                  in: path
-                  required: true
-                  schema:
-                    type: string
-            requestBody:
-                content:
-                    application/json:
-                        schema:
-                            $ref: '#/components/schemas/api.admin.service.v1.SaveOrganizationMembersRequest'
-                required: true
-            responses:
-                "200":
-                    description: OK
-                    content:
-                        application/json:
-                            schema:
-                                $ref: '#/components/schemas/api.admin.service.v1.GetOrganizationMembersReply'
-    /admin-api/v1/organizations/{organizationId}/permission-catalog:
-        get:
-            tags:
-                - AdminService
-            operationId: AdminService_GetOrganizationPermissionCatalog
-            parameters:
-                - name: organizationId
-                  in: path
-                  required: true
-                  schema:
-                    type: string
-            responses:
-                "200":
-                    description: OK
-                    content:
-                        application/json:
-                            schema:
-                                $ref: '#/components/schemas/api.admin.service.v1.OrganizationPermissionCatalogReply'
-    /admin-api/v1/organizations/{organizationId}/permission-scope:
-        get:
-            tags:
-                - AdminService
-            operationId: AdminService_GetOrganizationPermissionScope
-            parameters:
-                - name: organizationId
-                  in: path
-                  required: true
-                  schema:
-                    type: string
-            responses:
-                "200":
-                    description: OK
-                    content:
-                        application/json:
-                            schema:
-                                $ref: '#/components/schemas/api.admin.service.v1.OrganizationPermissionScopeReply'
-        put:
-            tags:
-                - AdminService
-            operationId: AdminService_SaveOrganizationPermissionScope
-            parameters:
-                - name: organizationId
-                  in: path
-                  required: true
-                  schema:
-                    type: string
-            requestBody:
-                content:
-                    application/json:
-                        schema:
-                            $ref: '#/components/schemas/api.admin.service.v1.SaveOrganizationPermissionScopeRequest'
-                required: true
-            responses:
-                "200":
-                    description: OK
-                    content:
-                        application/json:
-                            schema:
-                                $ref: '#/components/schemas/api.admin.service.v1.OrganizationPermissionScopeReply'
-    /admin-api/v1/permission-catalog/current:
-        get:
-            tags:
-                - AdminService
-            operationId: AdminService_GetCurrentPermissionCatalog
-            responses:
-                "200":
-                    description: OK
-                    content:
-                        application/json:
-                            schema:
-                                $ref: '#/components/schemas/api.admin.service.v1.OrganizationPermissionCatalogReply'
-    /admin-api/v1/platform/projection-sources:
-        get:
-            tags:
-                - AdminService
-            operationId: AdminService_GetProjectionSourceStatusList
-            responses:
-                "200":
-                    description: OK
-                    content:
-                        application/json:
-                            schema:
-                                $ref: '#/components/schemas/api.admin.service.v1.GetProjectionSourceStatusListReply'
-    /admin-api/v1/platform/services:
-        get:
-            tags:
-                - AdminService
-            operationId: AdminService_GetServiceRegistryList
-            responses:
-                "200":
-                    description: OK
-                    content:
-                        application/json:
-                            schema:
-                                $ref: '#/components/schemas/api.admin.service.v1.GetServiceRegistryListReply'
-    /admin-api/v1/resources:
-        get:
-            tags:
-                - AdminService
-            operationId: AdminService_GetResourceList
-            parameters:
-                - name: currentPage
-                  in: query
-                  schema:
-                    type: string
-                - name: pageSize
-                  in: query
-                  schema:
-                    type: string
-                - name: name
-                  in: query
-                  schema:
-                    type: string
-                - name: type
-                  in: query
-                  schema:
-                    type: string
-                - name: value
-                  in: query
-                  schema:
-                    type: string
-                - name: method
-                  in: query
-                  schema:
-                    type: string
-                - name: description
-                  in: query
-                  schema:
-                    type: string
-            responses:
-                "200":
-                    description: OK
-                    content:
-                        application/json:
-                            schema:
-                                $ref: '#/components/schemas/api.admin.service.v1.GetResourceListByPageReply'
-        post:
-            tags:
-                - AdminService
-            operationId: AdminService_AddResource
-            requestBody:
-                content:
-                    application/json:
-                        schema:
-                            $ref: '#/components/schemas/api.admin.service.v1.ResourceListItem'
-                required: true
-            responses:
-                "200":
-                    description: OK
-                    content:
-                        application/json:
-                            schema:
-                                $ref: '#/components/schemas/api.admin.service.v1.ResourceListItem'
-    /admin-api/v1/resources/{id}:
-        put:
-            tags:
-                - AdminService
-            operationId: AdminService_UpdateResource
-            parameters:
-                - name: id
-                  in: path
-                  required: true
-                  schema:
-                    type: string
-            requestBody:
-                content:
-                    application/json:
-                        schema:
-                            $ref: '#/components/schemas/api.admin.service.v1.ResourceListItem'
-                required: true
-            responses:
-                "200":
-                    description: OK
-                    content:
-                        application/json:
-                            schema:
-                                $ref: '#/components/schemas/api.admin.service.v1.ResourceListItem'
-        delete:
-            tags:
-                - AdminService
-            operationId: AdminService_DelResource
-            parameters:
-                - name: id
-                  in: path
-                  required: true
-                  schema:
-                    type: string
-            responses:
-                "200":
-                    description: OK
-                    content: {}
-    /admin-api/v1/roles:
-        get:
-            tags:
-                - AdminService
-            operationId: AdminService_GetRoleList
-            parameters:
-                - name: currentPage
-                  in: query
-                  schema:
-                    type: string
-                - name: pageSize
-                  in: query
-                  schema:
-                    type: string
-                - name: name
-                  in: query
-                  schema:
-                    type: string
-                - name: status
-                  in: query
-                  schema:
-                    type: string
-                - name: deptId
-                  in: query
-                  schema:
-                    type: string
-                - name: organizationId
-                  in: query
-                  schema:
-                    type: string
-            responses:
-                "200":
-                    description: OK
-                    content:
-                        application/json:
-                            schema:
-                                $ref: '#/components/schemas/api.admin.service.v1.GetRoleListByPageReply'
-        post:
-            tags:
-                - AdminService
-            operationId: AdminService_AddRole
-            requestBody:
-                content:
-                    application/json:
-                        schema:
-                            $ref: '#/components/schemas/api.admin.service.v1.RoleListItem'
-                required: true
-            responses:
-                "200":
-                    description: OK
-                    content:
-                        application/json:
-                            schema:
-                                $ref: '#/components/schemas/api.admin.service.v1.RoleListItem'
-    /admin-api/v1/roles/{id}:
-        put:
-            tags:
-                - AdminService
-            operationId: AdminService_UpdateRole
-            parameters:
-                - name: id
-                  in: path
-                  required: true
-                  schema:
-                    type: string
-            requestBody:
-                content:
-                    application/json:
-                        schema:
-                            $ref: '#/components/schemas/api.admin.service.v1.RoleListItem'
-                required: true
-            responses:
-                "200":
-                    description: OK
-                    content:
-                        application/json:
-                            schema:
-                                $ref: '#/components/schemas/api.admin.service.v1.RoleListItem'
-        delete:
-            tags:
-                - AdminService
-            operationId: AdminService_DelRole
-            parameters:
-                - name: id
-                  in: path
-                  required: true
-                  schema:
-                    type: string
-            responses:
-                "200":
-                    description: OK
-                    content: {}
-    /admin-api/v1/user-dept-bindings/{userId}:
-        get:
-            tags:
-                - AdminService
-            operationId: AdminService_GetUserDeptBinding
-            parameters:
-                - name: userId
-                  in: path
-                  required: true
-                  schema:
-                    type: string
-                - name: organizationId
-                  in: query
-                  schema:
-                    type: string
-            responses:
-                "200":
-                    description: OK
-                    content:
-                        application/json:
-                            schema:
-                                $ref: '#/components/schemas/api.admin.service.v1.UserDeptBindingItem'
-        put:
-            tags:
-                - AdminService
-            operationId: AdminService_UpsertUserDeptBinding
-            parameters:
-                - name: userId
-                  in: path
-                  required: true
-                  schema:
-                    type: string
-            requestBody:
-                content:
-                    application/json:
-                        schema:
-                            $ref: '#/components/schemas/api.admin.service.v1.UserDeptBindingItem'
-                required: true
-            responses:
-                "200":
-                    description: OK
-                    content:
-                        application/json:
-                            schema:
-                                $ref: '#/components/schemas/api.admin.service.v1.UserDeptBindingItem'
-        delete:
-            tags:
-                - AdminService
-            operationId: AdminService_DeleteUserDeptBinding
-            parameters:
-                - name: userId
-                  in: path
-                  required: true
-                  schema:
-                    type: string
-                - name: organizationId
-                  in: query
-                  schema:
-                    type: string
-            responses:
-                "200":
-                    description: OK
-                    content: {}
-    /admin-api/v1/user-role-bindings:
-        get:
-            tags:
-                - AdminService
-            operationId: AdminService_ListUserRoleBindings
-            responses:
-                "200":
-                    description: OK
-                    content:
-                        application/json:
-                            schema:
-                                $ref: '#/components/schemas/api.admin.service.v1.ListUserRoleBindingsReply'
-    /admin-api/v1/user-role-bindings/{userId}:
-        get:
-            tags:
-                - AdminService
-            operationId: AdminService_GetUserRoleBinding
-            parameters:
-                - name: userId
-                  in: path
-                  required: true
-                  schema:
-                    type: string
-                - name: organizationId
-                  in: query
-                  schema:
-                    type: string
-            responses:
-                "200":
-                    description: OK
-                    content:
-                        application/json:
-                            schema:
-                                $ref: '#/components/schemas/api.admin.service.v1.UserRoleBindingItem'
-        put:
-            tags:
-                - AdminService
-            operationId: AdminService_UpsertUserRoleBinding
-            parameters:
-                - name: userId
-                  in: path
-                  required: true
-                  schema:
-                    type: string
-            requestBody:
-                content:
-                    application/json:
-                        schema:
-                            $ref: '#/components/schemas/api.admin.service.v1.UserRoleBindingItem'
-                required: true
-            responses:
-                "200":
-                    description: OK
-                    content:
-                        application/json:
-                            schema:
-                                $ref: '#/components/schemas/api.admin.service.v1.UserRoleBindingItem'
-        delete:
-            tags:
-                - AdminService
-            operationId: AdminService_DeleteUserRoleBinding
-            parameters:
-                - name: userId
-                  in: path
-                  required: true
-                  schema:
-                    type: string
-                - name: organizationId
-                  in: query
-                  schema:
-                    type: string
-            responses:
-                "200":
-                    description: OK
-                    content: {}
-    /admin-api/v1/walk-routes:
-        get:
-            tags:
-                - AdminService
-            operationId: AdminService_GetWalkRoute
-            responses:
-                "200":
-                    description: OK
-                    content:
-                        application/json:
-                            schema:
-                                $ref: '#/components/schemas/api.admin.service.v1.GetWalkRouteReply'
-    /auth-api/v1/access-codes:
-        get:
-            tags:
-                - AuthService
-            operationId: AuthService_GetAccessCodes
-            responses:
-                "200":
-                    description: OK
-                    content:
-                        application/json:
-                            schema:
-                                $ref: '#/components/schemas/api.auth.service.v1.GetAccessCodesReply'
-    /auth-api/v1/login:
-        post:
-            tags:
-                - AuthService
-            operationId: AuthService_Login
-            requestBody:
-                content:
-                    application/json:
-                        schema:
-                            $ref: '#/components/schemas/api.auth.service.v1.LoginRequest'
-                required: true
-            responses:
-                "200":
-                    description: OK
-                    content:
-                        application/json:
-                            schema:
-                                $ref: '#/components/schemas/api.auth.service.v1.LoginReply'
-    /auth-api/v1/logout:
-        post:
-            tags:
-                - AuthService
-            operationId: AuthService_Logout
-            requestBody:
-                content:
-                    application/json: {}
-                required: true
-            responses:
-                "200":
-                    description: OK
-                    content: {}
-    /auth-api/v1/refresh:
-        post:
-            tags:
-                - AuthService
-            operationId: AuthService_RefreshToken
-            requestBody:
-                content:
-                    application/json: {}
-                required: true
-            responses:
-                "200":
-                    description: OK
-                    content:
-                        application/json:
-                            schema:
-                                $ref: '#/components/schemas/api.auth.service.v1.LoginReply'
-    /common-api/v1/copilot/sse:
-        post:
-            tags:
-                - SSEService
-            operationId: SSEService_Copilot
-            requestBody:
-                content:
-                    application/json:
-                        schema:
-                            $ref: '#/components/schemas/api.common.service.v1.Msg'
-                required: true
-            responses:
-                "200":
-                    description: OK
-                    content:
-                        application/json:
-                            schema:
-                                $ref: '#/components/schemas/api.common.service.v1.CopilotReply'
-    /common-api/v1/file/upload:
-        post:
-            tags:
-                - UploadService
-            operationId: UploadService_UploadFile
-            requestBody:
-                content:
-                    application/json:
-                        schema:
-                            $ref: '#/components/schemas/api.common.service.v1.File'
-                required: true
-            responses:
-                "200":
-                    description: OK
-                    content:
-                        application/json:
-                            schema:
-                                $ref: '#/components/schemas/api.common.service.v1.UploadResponse'
-    /common-api/v1/site-messages/manage:
-        get:
-            tags:
-                - CommonService
-            operationId: CommonService_GetSiteMessageManageList
-            parameters:
-                - name: currentPage
-                  in: query
-                  schema:
-                    type: string
-                - name: pageSize
-                  in: query
-                  schema:
-                    type: string
-                - name: status
-                  in: query
-                  schema:
-                    type: string
-            responses:
-                "200":
-                    description: OK
-                    content:
-                        application/json:
-                            schema:
-                                $ref: '#/components/schemas/api.common.service.v1.GetSiteMessageManageListReply'
-        post:
-            tags:
-                - CommonService
-            operationId: CommonService_CreateSiteMessage
-            requestBody:
-                content:
-                    application/json:
-                        schema:
-                            $ref: '#/components/schemas/api.common.service.v1.CreateSiteMessageRequest'
-                required: true
-            responses:
-                "200":
-                    description: OK
-                    content:
-                        application/json:
-                            schema:
-                                $ref: '#/components/schemas/api.common.service.v1.CreateSiteMessageReply'
-    /common-api/v1/site-messages/manage/{id}:
-        delete:
-            tags:
-                - CommonService
-            operationId: CommonService_DeletePendingSiteMessage
-            parameters:
-                - name: id
-                  in: path
-                  required: true
-                  schema:
-                    type: string
-            responses:
-                "200":
-                    description: OK
-                    content: {}
-    /common-api/v1/site-messages/manage/{id}/recall:
-        post:
-            tags:
-                - CommonService
-            operationId: CommonService_RecallSiteMessage
-            parameters:
-                - name: id
-                  in: path
-                  required: true
-                  schema:
-                    type: string
-            requestBody:
-                content:
-                    application/json:
-                        schema:
-                            $ref: '#/components/schemas/api.common.service.v1.RecallSiteMessageRequest'
-                required: true
-            responses:
-                "200":
-                    description: OK
-                    content: {}
-    /common-api/v1/site-messages/my:
-        get:
-            tags:
-                - CommonService
-            operationId: CommonService_GetMySiteMessageList
-            parameters:
-                - name: currentPage
-                  in: query
-                  schema:
-                    type: string
-                - name: pageSize
-                  in: query
-                  schema:
-                    type: string
-                - name: readStatus
-                  in: query
-                  schema:
-                    type: integer
-                    format: int32
-            responses:
-                "200":
-                    description: OK
-                    content:
-                        application/json:
-                            schema:
-                                $ref: '#/components/schemas/api.common.service.v1.GetMySiteMessageListReply'
-    /common-api/v1/site-messages/my/read-all:
-        post:
-            tags:
-                - CommonService
-            operationId: CommonService_MarkAllSiteMessagesRead
-            requestBody:
-                content:
-                    application/json: {}
-                required: true
-            responses:
-                "200":
-                    description: OK
-                    content:
-                        application/json:
-                            schema:
-                                $ref: '#/components/schemas/api.common.service.v1.MarkAllSiteMessagesReadReply'
-    /common-api/v1/site-messages/my/unread-count:
-        get:
-            tags:
-                - CommonService
-            operationId: CommonService_GetMySiteMessageUnreadCount
-            responses:
-                "200":
-                    description: OK
-                    content:
-                        application/json:
-                            schema:
-                                $ref: '#/components/schemas/api.common.service.v1.GetMySiteMessageUnreadCountReply'
-    /common-api/v1/site-messages/my/{messageId}/read:
-        post:
-            tags:
-                - CommonService
-            operationId: CommonService_MarkSiteMessageRead
-            parameters:
-                - name: messageId
-                  in: path
-                  required: true
-                  schema:
-                    type: string
-            requestBody:
-                content:
-                    application/json:
-                        schema:
-                            $ref: '#/components/schemas/api.common.service.v1.MarkSiteMessageReadRequest'
-                required: true
-            responses:
-                "200":
-                    description: OK
-                    content: {}
-    /common-api/v1/site-messages/my/{messageId}/unread:
-        post:
-            tags:
-                - CommonService
-            operationId: CommonService_MarkSiteMessageUnread
-            parameters:
-                - name: messageId
-                  in: path
-                  required: true
-                  schema:
-                    type: string
-            requestBody:
-                content:
-                    application/json:
-                        schema:
-                            $ref: '#/components/schemas/api.common.service.v1.MarkSiteMessageReadRequest'
-                required: true
-            responses:
-                "200":
-                    description: OK
-                    content: {}
-    /user-api/v1/users:
-        get:
-            tags:
-                - UserService
-            operationId: UserService_GetUserList
-            parameters:
-                - name: currentPage
-                  in: query
-                  schema:
-                    type: string
-                - name: pageSize
-                  in: query
-                  schema:
-                    type: string
-                - name: username
-                  in: query
-                  schema:
-                    type: string
-                - name: nickname
-                  in: query
-                  schema:
-                    type: string
-                - name: deptId
-                  in: query
-                  schema:
-                    type: string
-                - name: status
-                  in: query
-                  schema:
-                    type: integer
-                    format: int32
-            responses:
-                "200":
-                    description: OK
-                    content:
-                        application/json:
-                            schema:
-                                $ref: '#/components/schemas/api.user.service.v1.GetUserListReply'
-        post:
-            tags:
-                - UserService
-            operationId: UserService_AddUser
-            requestBody:
-                content:
-                    application/json:
-                        schema:
-                            $ref: '#/components/schemas/api.user.service.v1.UserListItem'
-                required: true
-            responses:
-                "200":
-                    description: OK
-                    content:
-                        application/json:
-                            schema:
-                                $ref: '#/components/schemas/api.user.service.v1.UserListItem'
-    /user-api/v1/users/check:
-        get:
-            tags:
-                - UserService
-            operationId: UserService_IsUserExist
-            parameters:
-                - name: id
-                  in: query
-                  schema:
-                    type: string
-                - name: username
-                  in: query
-                  schema:
-                    type: string
-            responses:
-                "200":
-                    description: OK
-                    content:
-                        application/json:
-                            schema:
-                                $ref: '#/components/schemas/api.user.service.v1.IsUserExistsReply'
-    /user-api/v1/users/{id}:
-        put:
-            tags:
-                - UserService
-            operationId: UserService_UpdateUser
-            parameters:
-                - name: id
-                  in: path
-                  required: true
-                  schema:
-                    type: string
-            requestBody:
-                content:
-                    application/json:
-                        schema:
-                            $ref: '#/components/schemas/api.user.service.v1.UserListItem'
-                required: true
-            responses:
-                "200":
-                    description: OK
-                    content:
-                        application/json:
-                            schema:
-                                $ref: '#/components/schemas/api.user.service.v1.UserListItem'
-        delete:
-            tags:
-                - UserService
-            operationId: UserService_DelUser
-            parameters:
-                - name: id
-                  in: path
-                  required: true
-                  schema:
-                    type: string
-            responses:
-                "200":
-                    description: OK
-                    content: {}
-    /user-api/v1/users/{userId}:
-        get:
-            tags:
-                - UserService
-            operationId: UserService_GetUserInfo
-            parameters:
-                - name: userId
-                  in: path
-                  required: true
-                  schema:
-                    type: string
-            responses:
-                "200":
-                    description: OK
-                    content:
-                        application/json:
-                            schema:
-                                $ref: '#/components/schemas/api.user.service.v1.GetUserInfoReply'
-    /user-api/v1/users/{userId}/password:
-        post:
-            tags:
-                - UserService
-            operationId: UserService_ChangePassword
-            parameters:
-                - name: userId
-                  in: path
-                  required: true
-                  schema:
-                    type: string
-            requestBody:
-                content:
-                    application/json:
-                        schema:
-                            $ref: '#/components/schemas/api.user.service.v1.ChangePasswordRequest'
-                required: true
-            responses:
-                "200":
-                    description: OK
-                    content: {}
+  /admin-api/v1/apis:
+    get:
+      tags:
+        - AdminService
+      operationId: AdminService_GetApiList
+      parameters:
+        - name: currentPage
+          in: query
+          schema:
+            type: string
+        - name: pageSize
+          in: query
+          schema:
+            type: string
+        - name: path
+          in: query
+          schema:
+            type: string
+        - name: description
+          in: query
+          schema:
+            type: string
+        - name: method
+          in: query
+          schema:
+            type: string
+        - name: resourcesGroup
+          in: query
+          schema:
+            type: string
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/api.admin.service.v1.GetApiListByPageReply'
+    post:
+      tags:
+        - AdminService
+      operationId: AdminService_AddApi
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/api.admin.service.v1.ApiListItem'
+        required: true
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/api.admin.service.v1.ApiListItem'
+  /admin-api/v1/apis/{id}:
+    put:
+      tags:
+        - AdminService
+      operationId: AdminService_UpdateApi
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/api.admin.service.v1.ApiListItem'
+        required: true
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/api.admin.service.v1.ApiListItem'
+    delete:
+      tags:
+        - AdminService
+      operationId: AdminService_DelApi
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: OK
+          content: {}
+  /admin-api/v1/depts:
+    get:
+      tags:
+        - AdminService
+      operationId: AdminService_GetDeptList
+      parameters:
+        - name: organizationId
+          in: query
+          schema:
+            type: string
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/api.admin.service.v1.GetDeptListReply'
+    post:
+      tags:
+        - AdminService
+      operationId: AdminService_AddDept
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/api.admin.service.v1.DeptListItem'
+        required: true
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/api.admin.service.v1.DeptListItem'
+  /admin-api/v1/depts/{id}:
+    put:
+      tags:
+        - AdminService
+      operationId: AdminService_UpdateDept
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/api.admin.service.v1.DeptListItem'
+        required: true
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/api.admin.service.v1.DeptListItem'
+    delete:
+      tags:
+        - AdminService
+      operationId: AdminService_DelDept
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: OK
+          content: {}
+  /admin-api/v1/logs:
+    get:
+      tags:
+        - AdminService
+      operationId: AdminService_GetSysLogList
+      parameters:
+        - name: currentPage
+          in: query
+          schema:
+            type: string
+        - name: pageSize
+          in: query
+          schema:
+            type: string
+        - name: userId
+          in: query
+          schema:
+            type: string
+        - name: userName
+          in: query
+          schema:
+            type: string
+        - name: isLogin
+          in: query
+          schema:
+            type: boolean
+        - name: sessionId
+          in: query
+          schema:
+            type: string
+        - name: method
+          in: query
+          schema:
+            type: string
+        - name: path
+          in: query
+          schema:
+            type: string
+        - name: requestTimeStart
+          in: query
+          schema:
+            type: string
+        - name: requestTimeEnd
+          in: query
+          schema:
+            type: string
+        - name: ipAddress
+          in: query
+          schema:
+            type: string
+        - name: latency
+          in: query
+          schema:
+            type: string
+        - name: resCode
+          in: query
+          schema:
+            type: integer
+            format: int32
+        - name: resStatus
+          in: query
+          schema:
+            type: boolean
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/api.admin.service.v1.GetSysLogListReply'
+  /admin-api/v1/logs/{id}:
+    get:
+      tags:
+        - AdminService
+      operationId: AdminService_GetSysLogInfo
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/api.admin.service.v1.GetSysLogInfoReply'
+  /admin-api/v1/menus:
+    get:
+      tags:
+        - AdminService
+      operationId: AdminService_GetSysMenuList
+      parameters:
+        - name: menuName
+          in: query
+          schema:
+            type: string
+        - name: status
+          in: query
+          schema:
+            type: string
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/api.admin.service.v1.GetSysMenuListReply'
+    post:
+      tags:
+        - AdminService
+      operationId: AdminService_CreateMenu
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/api.admin.service.v1.SysMenuListItem'
+        required: true
+      responses:
+        '200':
+          description: OK
+          content: {}
+  /admin-api/v1/menus/current:
+    get:
+      tags:
+        - AdminService
+      operationId: AdminService_GetCurrentUserMenus
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/api.admin.service.v1.GetCurrentUserMenusReply'
+  /admin-api/v1/menus/name-exists:
+    get:
+      tags:
+        - AdminService
+      operationId: AdminService_IsMenuNameExists
+      parameters:
+        - name: id
+          in: query
+          schema:
+            type: string
+        - name: name
+          in: query
+          schema:
+            type: string
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/api.admin.service.v1.IsMenuNameExistsReply'
+  /admin-api/v1/menus/path-exists:
+    get:
+      tags:
+        - AdminService
+      operationId: AdminService_IsMenuPathExists
+      parameters:
+        - name: id
+          in: query
+          schema:
+            type: string
+        - name: path
+          in: query
+          schema:
+            type: string
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/api.admin.service.v1.IsMenuPathExistsReply'
+  /admin-api/v1/menus/{id}:
+    put:
+      tags:
+        - AdminService
+      operationId: AdminService_UpdateMenu
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+            format: int32
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/api.admin.service.v1.SysMenuListItem'
+        required: true
+      responses:
+        '200':
+          description: OK
+          content: {}
+    delete:
+      tags:
+        - AdminService
+      operationId: AdminService_DeleteMenu
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: OK
+          content: {}
+  /admin-api/v1/my/current-organization:
+    put:
+      tags:
+        - AdminService
+      operationId: AdminService_SwitchCurrentOrganization
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/api.admin.service.v1.SwitchCurrentOrganizationRequest'
+        required: true
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/api.admin.service.v1.CurrentOrganizationReply'
+  /admin-api/v1/my/organizations:
+    get:
+      tags:
+        - AdminService
+      operationId: AdminService_GetMyOrganizations
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/api.admin.service.v1.GetMyOrganizationsReply'
+  /admin-api/v1/organizations:
+    get:
+      tags:
+        - AdminService
+      operationId: AdminService_GetOrganizationList
+      parameters:
+        - name: currentPage
+          in: query
+          schema:
+            type: string
+        - name: pageSize
+          in: query
+          schema:
+            type: string
+        - name: name
+          in: query
+          schema:
+            type: string
+        - name: code
+          in: query
+          schema:
+            type: string
+        - name: status
+          in: query
+          schema:
+            type: integer
+            format: int32
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/api.admin.service.v1.GetOrganizationListReply'
+    post:
+      tags:
+        - AdminService
+      operationId: AdminService_AddOrganization
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/api.admin.service.v1.OrganizationItem'
+        required: true
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/api.admin.service.v1.OrganizationItem'
+  /admin-api/v1/organizations/{id}:
+    put:
+      tags:
+        - AdminService
+      operationId: AdminService_UpdateOrganization
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/api.admin.service.v1.OrganizationItem'
+        required: true
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/api.admin.service.v1.OrganizationItem'
+    delete:
+      tags:
+        - AdminService
+      operationId: AdminService_DelOrganization
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: OK
+          content: {}
+  /admin-api/v1/organizations/{organizationId}/members:
+    get:
+      tags:
+        - AdminService
+      operationId: AdminService_GetOrganizationMembers
+      parameters:
+        - name: organizationId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/api.admin.service.v1.GetOrganizationMembersReply'
+    put:
+      tags:
+        - AdminService
+      operationId: AdminService_SaveOrganizationMembers
+      parameters:
+        - name: organizationId
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/api.admin.service.v1.SaveOrganizationMembersRequest'
+        required: true
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/api.admin.service.v1.GetOrganizationMembersReply'
+  /admin-api/v1/organizations/{organizationId}/permission-catalog:
+    get:
+      tags:
+        - AdminService
+      operationId: AdminService_GetOrganizationPermissionCatalog
+      parameters:
+        - name: organizationId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/api.admin.service.v1.OrganizationPermissionCatalogReply'
+  /admin-api/v1/organizations/{organizationId}/permission-scope:
+    get:
+      tags:
+        - AdminService
+      operationId: AdminService_GetOrganizationPermissionScope
+      parameters:
+        - name: organizationId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/api.admin.service.v1.OrganizationPermissionScopeReply'
+    put:
+      tags:
+        - AdminService
+      operationId: AdminService_SaveOrganizationPermissionScope
+      parameters:
+        - name: organizationId
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/api.admin.service.v1.SaveOrganizationPermissionScopeRequest'
+        required: true
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/api.admin.service.v1.OrganizationPermissionScopeReply'
+  /admin-api/v1/permission-catalog/current:
+    get:
+      tags:
+        - AdminService
+      operationId: AdminService_GetCurrentPermissionCatalog
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/api.admin.service.v1.OrganizationPermissionCatalogReply'
+  /admin-api/v1/platform/projection-sources:
+    get:
+      tags:
+        - AdminService
+      operationId: AdminService_GetProjectionSourceStatusList
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/api.admin.service.v1.GetProjectionSourceStatusListReply'
+  /admin-api/v1/platform/services:
+    get:
+      tags:
+        - AdminService
+      operationId: AdminService_GetServiceRegistryList
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/api.admin.service.v1.GetServiceRegistryListReply'
+  /admin-api/v1/resources:
+    get:
+      tags:
+        - AdminService
+      operationId: AdminService_GetResourceList
+      parameters:
+        - name: currentPage
+          in: query
+          schema:
+            type: string
+        - name: pageSize
+          in: query
+          schema:
+            type: string
+        - name: name
+          in: query
+          schema:
+            type: string
+        - name: type
+          in: query
+          schema:
+            type: string
+        - name: value
+          in: query
+          schema:
+            type: string
+        - name: method
+          in: query
+          schema:
+            type: string
+        - name: description
+          in: query
+          schema:
+            type: string
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/api.admin.service.v1.GetResourceListByPageReply'
+    post:
+      tags:
+        - AdminService
+      operationId: AdminService_AddResource
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/api.admin.service.v1.ResourceListItem'
+        required: true
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/api.admin.service.v1.ResourceListItem'
+  /admin-api/v1/resources/{id}:
+    put:
+      tags:
+        - AdminService
+      operationId: AdminService_UpdateResource
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/api.admin.service.v1.ResourceListItem'
+        required: true
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/api.admin.service.v1.ResourceListItem'
+    delete:
+      tags:
+        - AdminService
+      operationId: AdminService_DelResource
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: OK
+          content: {}
+  /admin-api/v1/roles:
+    get:
+      tags:
+        - AdminService
+      operationId: AdminService_GetRoleList
+      parameters:
+        - name: currentPage
+          in: query
+          schema:
+            type: string
+        - name: pageSize
+          in: query
+          schema:
+            type: string
+        - name: name
+          in: query
+          schema:
+            type: string
+        - name: status
+          in: query
+          schema:
+            type: string
+        - name: deptId
+          in: query
+          schema:
+            type: string
+        - name: organizationId
+          in: query
+          schema:
+            type: string
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/api.admin.service.v1.GetRoleListByPageReply'
+    post:
+      tags:
+        - AdminService
+      operationId: AdminService_AddRole
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/api.admin.service.v1.RoleListItem'
+        required: true
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/api.admin.service.v1.RoleListItem'
+  /admin-api/v1/roles/{id}:
+    put:
+      tags:
+        - AdminService
+      operationId: AdminService_UpdateRole
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/api.admin.service.v1.RoleListItem'
+        required: true
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/api.admin.service.v1.RoleListItem'
+    delete:
+      tags:
+        - AdminService
+      operationId: AdminService_DelRole
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: OK
+          content: {}
+  /admin-api/v1/user-dept-bindings/{userId}:
+    get:
+      tags:
+        - AdminService
+      operationId: AdminService_GetUserDeptBinding
+      parameters:
+        - name: userId
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: organizationId
+          in: query
+          schema:
+            type: string
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/api.admin.service.v1.UserDeptBindingItem'
+    put:
+      tags:
+        - AdminService
+      operationId: AdminService_UpsertUserDeptBinding
+      parameters:
+        - name: userId
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/api.admin.service.v1.UserDeptBindingItem'
+        required: true
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/api.admin.service.v1.UserDeptBindingItem'
+    delete:
+      tags:
+        - AdminService
+      operationId: AdminService_DeleteUserDeptBinding
+      parameters:
+        - name: userId
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: organizationId
+          in: query
+          schema:
+            type: string
+      responses:
+        '200':
+          description: OK
+          content: {}
+  /admin-api/v1/user-role-bindings:
+    get:
+      tags:
+        - AdminService
+      operationId: AdminService_ListUserRoleBindings
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/api.admin.service.v1.ListUserRoleBindingsReply'
+  /admin-api/v1/user-role-bindings/{userId}:
+    get:
+      tags:
+        - AdminService
+      operationId: AdminService_GetUserRoleBinding
+      parameters:
+        - name: userId
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: organizationId
+          in: query
+          schema:
+            type: string
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/api.admin.service.v1.UserRoleBindingItem'
+    put:
+      tags:
+        - AdminService
+      operationId: AdminService_UpsertUserRoleBinding
+      parameters:
+        - name: userId
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/api.admin.service.v1.UserRoleBindingItem'
+        required: true
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/api.admin.service.v1.UserRoleBindingItem'
+    delete:
+      tags:
+        - AdminService
+      operationId: AdminService_DeleteUserRoleBinding
+      parameters:
+        - name: userId
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: organizationId
+          in: query
+          schema:
+            type: string
+      responses:
+        '200':
+          description: OK
+          content: {}
+  /admin-api/v1/walk-routes:
+    get:
+      tags:
+        - AdminService
+      operationId: AdminService_GetWalkRoute
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/api.admin.service.v1.GetWalkRouteReply'
+  /admin-api/v1/walk-routes/unregistered:
+    get:
+      tags:
+        - AdminService
+      operationId: AdminService_ListUnregisteredWalkRoutes
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/api.admin.service.v1.ListUnregisteredWalkRoutesReply'
+  /auth-api/v1/access-codes:
+    get:
+      tags:
+        - AuthService
+      operationId: AuthService_GetAccessCodes
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/api.auth.service.v1.GetAccessCodesReply'
+  /auth-api/v1/login:
+    post:
+      tags:
+        - AuthService
+      operationId: AuthService_Login
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/api.auth.service.v1.LoginRequest'
+        required: true
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/api.auth.service.v1.LoginReply'
+  /auth-api/v1/logout:
+    post:
+      tags:
+        - AuthService
+      operationId: AuthService_Logout
+      requestBody:
+        content:
+          application/json: {}
+        required: true
+      responses:
+        '200':
+          description: OK
+          content: {}
+  /auth-api/v1/refresh:
+    post:
+      tags:
+        - AuthService
+      operationId: AuthService_RefreshToken
+      requestBody:
+        content:
+          application/json: {}
+        required: true
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/api.auth.service.v1.LoginReply'
+  /common-api/v1/copilot/sse:
+    post:
+      tags:
+        - SSEService
+      operationId: SSEService_Copilot
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/api.common.service.v1.Msg'
+        required: true
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/api.common.service.v1.CopilotReply'
+  /common-api/v1/file/upload:
+    post:
+      tags:
+        - UploadService
+      operationId: UploadService_UploadFile
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/api.common.service.v1.File'
+        required: true
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/api.common.service.v1.UploadResponse'
+  /common-api/v1/site-messages/manage:
+    get:
+      tags:
+        - CommonService
+      operationId: CommonService_GetSiteMessageManageList
+      parameters:
+        - name: currentPage
+          in: query
+          schema:
+            type: string
+        - name: pageSize
+          in: query
+          schema:
+            type: string
+        - name: status
+          in: query
+          schema:
+            type: string
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/api.common.service.v1.GetSiteMessageManageListReply'
+    post:
+      tags:
+        - CommonService
+      operationId: CommonService_CreateSiteMessage
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/api.common.service.v1.CreateSiteMessageRequest'
+        required: true
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/api.common.service.v1.CreateSiteMessageReply'
+  /common-api/v1/site-messages/manage/{id}:
+    delete:
+      tags:
+        - CommonService
+      operationId: CommonService_DeletePendingSiteMessage
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: OK
+          content: {}
+  /common-api/v1/site-messages/manage/{id}/recall:
+    post:
+      tags:
+        - CommonService
+      operationId: CommonService_RecallSiteMessage
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/api.common.service.v1.RecallSiteMessageRequest'
+        required: true
+      responses:
+        '200':
+          description: OK
+          content: {}
+  /common-api/v1/site-messages/my:
+    get:
+      tags:
+        - CommonService
+      operationId: CommonService_GetMySiteMessageList
+      parameters:
+        - name: currentPage
+          in: query
+          schema:
+            type: string
+        - name: pageSize
+          in: query
+          schema:
+            type: string
+        - name: readStatus
+          in: query
+          schema:
+            type: integer
+            format: int32
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/api.common.service.v1.GetMySiteMessageListReply'
+  /common-api/v1/site-messages/my/read-all:
+    post:
+      tags:
+        - CommonService
+      operationId: CommonService_MarkAllSiteMessagesRead
+      requestBody:
+        content:
+          application/json: {}
+        required: true
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/api.common.service.v1.MarkAllSiteMessagesReadReply'
+  /common-api/v1/site-messages/my/unread-count:
+    get:
+      tags:
+        - CommonService
+      operationId: CommonService_GetMySiteMessageUnreadCount
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/api.common.service.v1.GetMySiteMessageUnreadCountReply'
+  /common-api/v1/site-messages/my/{messageId}/read:
+    post:
+      tags:
+        - CommonService
+      operationId: CommonService_MarkSiteMessageRead
+      parameters:
+        - name: messageId
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/api.common.service.v1.MarkSiteMessageReadRequest'
+        required: true
+      responses:
+        '200':
+          description: OK
+          content: {}
+  /common-api/v1/site-messages/my/{messageId}/unread:
+    post:
+      tags:
+        - CommonService
+      operationId: CommonService_MarkSiteMessageUnread
+      parameters:
+        - name: messageId
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/api.common.service.v1.MarkSiteMessageReadRequest'
+        required: true
+      responses:
+        '200':
+          description: OK
+          content: {}
+  /user-api/v1/users:
+    get:
+      tags:
+        - UserService
+      operationId: UserService_GetUserList
+      parameters:
+        - name: currentPage
+          in: query
+          schema:
+            type: string
+        - name: pageSize
+          in: query
+          schema:
+            type: string
+        - name: username
+          in: query
+          schema:
+            type: string
+        - name: nickname
+          in: query
+          schema:
+            type: string
+        - name: deptId
+          in: query
+          schema:
+            type: string
+        - name: status
+          in: query
+          schema:
+            type: integer
+            format: int32
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/api.user.service.v1.GetUserListReply'
+    post:
+      tags:
+        - UserService
+      operationId: UserService_AddUser
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/api.user.service.v1.UserListItem'
+        required: true
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/api.user.service.v1.UserListItem'
+  /user-api/v1/users/check:
+    get:
+      tags:
+        - UserService
+      operationId: UserService_IsUserExist
+      parameters:
+        - name: id
+          in: query
+          schema:
+            type: string
+        - name: username
+          in: query
+          schema:
+            type: string
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/api.user.service.v1.IsUserExistsReply'
+  /user-api/v1/users/{id}:
+    put:
+      tags:
+        - UserService
+      operationId: UserService_UpdateUser
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/api.user.service.v1.UserListItem'
+        required: true
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/api.user.service.v1.UserListItem'
+    delete:
+      tags:
+        - UserService
+      operationId: UserService_DelUser
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: OK
+          content: {}
+  /user-api/v1/users/{userId}:
+    get:
+      tags:
+        - UserService
+      operationId: UserService_GetUserInfo
+      parameters:
+        - name: userId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/api.user.service.v1.GetUserInfoReply'
+  /user-api/v1/users/{userId}/password:
+    post:
+      tags:
+        - UserService
+      operationId: UserService_ChangePassword
+      parameters:
+        - name: userId
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/api.user.service.v1.ChangePasswordRequest'
+        required: true
+      responses:
+        '200':
+          description: OK
+          content: {}
 components:
-    schemas:
-        api.admin.service.v1.ApiListItem:
-            type: object
-            properties:
-                id:
-                    type: string
-                path:
-                    type: string
-                method:
-                    type: string
-                description:
-                    type: string
-                module:
-                    type: string
-                moduleDescription:
-                    type: string
-                resourcesGroup:
-                    type: string
-        api.admin.service.v1.CurrentOrganizationReply:
-            type: object
-            properties:
-                current:
-                    $ref: '#/components/schemas/api.admin.service.v1.MyOrganizationItem'
-                currentOrganizationId:
-                    type: string
-        api.admin.service.v1.CurrentUserMenuItem:
-            type: object
-            properties:
-                id:
-                    type: integer
-                    format: int32
-                component:
-                    type: string
-                status:
-                    type: integer
-                    format: int32
-                authCode:
-                    type: string
-                name:
-                    type: string
-                path:
-                    type: string
-                pid:
-                    type: string
-                redirect:
-                    type: string
-                type:
-                    type: string
-                meta:
-                    $ref: '#/components/schemas/api.admin.service.v1.Meta'
-                children:
-                    type: array
-                    items:
-                        $ref: '#/components/schemas/api.admin.service.v1.CurrentUserMenuItem'
-                createTime:
-                    type: string
-        api.admin.service.v1.DeptListItem:
-            type: object
-            properties:
-                id:
-                    type: string
-                pid:
-                    type: string
-                name:
-                    type: string
-                orderNo:
-                    type: integer
-                    format: int32
-                remark:
-                    type: string
-                status:
-                    type: integer
-                    format: int32
-                createTime:
-                    type: string
-                children:
-                    type: array
-                    items:
-                        $ref: '#/components/schemas/api.admin.service.v1.DeptListItem'
-                organizationId:
-                    type: string
-        api.admin.service.v1.GetApiListByPageReply:
-            type: object
-            properties:
-                items:
-                    type: array
-                    items:
-                        $ref: '#/components/schemas/api.admin.service.v1.ApiListItem'
-                total:
-                    type: string
-        api.admin.service.v1.GetCurrentUserMenusReply:
-            type: object
-            properties:
-                items:
-                    type: array
-                    items:
-                        $ref: '#/components/schemas/api.admin.service.v1.CurrentUserMenuItem'
-        api.admin.service.v1.GetDeptListReply:
-            type: object
-            properties:
-                items:
-                    type: array
-                    items:
-                        $ref: '#/components/schemas/api.admin.service.v1.DeptListItem'
-                total:
-                    type: string
-        api.admin.service.v1.GetMyOrganizationsReply:
-            type: object
-            properties:
-                items:
-                    type: array
-                    items:
-                        $ref: '#/components/schemas/api.admin.service.v1.MyOrganizationItem'
-                currentOrganizationId:
-                    type: string
-        api.admin.service.v1.GetOrganizationListReply:
-            type: object
-            properties:
-                items:
-                    type: array
-                    items:
-                        $ref: '#/components/schemas/api.admin.service.v1.OrganizationItem'
-                total:
-                    type: string
-                canManageOrganizations:
-                    type: boolean
-        api.admin.service.v1.GetOrganizationMembersReply:
-            type: object
-            properties:
-                items:
-                    type: array
-                    items:
-                        $ref: '#/components/schemas/api.admin.service.v1.OrganizationMemberItem'
-                total:
-                    type: string
-        api.admin.service.v1.GetProjectionSourceStatusListReply:
-            type: object
-            properties:
-                items:
-                    type: array
-                    items:
-                        $ref: '#/components/schemas/api.admin.service.v1.ProjectionSourceStatusItem'
-                total:
-                    type: string
-        api.admin.service.v1.GetResourceListByPageReply:
-            type: object
-            properties:
-                items:
-                    type: array
-                    items:
-                        $ref: '#/components/schemas/api.admin.service.v1.ResourceListItem'
-                total:
-                    type: string
-        api.admin.service.v1.GetRoleListByPageReply:
-            type: object
-            properties:
-                items:
-                    type: array
-                    items:
-                        $ref: '#/components/schemas/api.admin.service.v1.RoleListItem'
-                total:
-                    type: string
-        api.admin.service.v1.GetServiceRegistryListReply:
-            type: object
-            properties:
-                items:
-                    type: array
-                    items:
-                        $ref: '#/components/schemas/api.admin.service.v1.ServiceRegistryItem'
-                total:
-                    type: string
-        api.admin.service.v1.GetSysLogInfoReply:
-            type: object
-            properties:
-                id:
-                    type: string
-                userId:
-                    type: string
-                userName:
-                    type: string
-                isLogin:
-                    type: boolean
-                sessionId:
-                    type: string
-                method:
-                    type: string
-                path:
-                    type: string
-                requestTime:
-                    type: string
-                ipAddress:
-                    type: string
-                ipLocation:
-                    type: string
-                latency:
-                    type: string
-                os:
-                    type: string
-                browser:
-                    type: string
-                userAgent:
-                    type: string
-                header:
-                    type: string
-                getParams:
-                    type: string
-                postData:
-                    type: string
-                resCode:
-                    type: integer
-                    format: int32
-                reason:
-                    type: string
-                resStatus:
-                    type: boolean
-                stack:
-                    type: string
-                createTime:
-                    type: string
-        api.admin.service.v1.GetSysLogListReply:
-            type: object
-            properties:
-                items:
-                    type: array
-                    items:
-                        $ref: '#/components/schemas/api.admin.service.v1.SysLogItem'
-                total:
-                    type: string
-        api.admin.service.v1.GetSysMenuListReply:
-            type: object
-            properties:
-                items:
-                    type: array
-                    items:
-                        $ref: '#/components/schemas/api.admin.service.v1.SysMenuListItem'
-                total:
-                    type: string
-        api.admin.service.v1.GetWalkRouteReply:
-            type: object
-            properties:
-                items:
-                    type: array
-                    items:
-                        $ref: '#/components/schemas/api.admin.service.v1.WalkRouteItem'
-        api.admin.service.v1.IsMenuNameExistsReply:
-            type: object
-            properties:
-                data:
-                    type: boolean
-        api.admin.service.v1.IsMenuPathExistsReply:
-            type: object
-            properties:
-                data:
-                    type: boolean
-        api.admin.service.v1.ListUserRoleBindingsReply:
-            type: object
-            properties:
-                items:
-                    type: array
-                    items:
-                        $ref: '#/components/schemas/api.admin.service.v1.UserRoleBindingItem'
-        api.admin.service.v1.Meta:
-            type: object
-            properties:
-                order:
-                    type: string
-                icon:
-                    type: string
-                title:
-                    type: string
-                activeIcon:
-                    type: string
-                activePath:
-                    type: string
-                affixTab:
-                    type: boolean
-                affixTabOrder:
-                    type: string
-                badge:
-                    type: string
-                badgeType:
-                    type: string
-                badgeVariants:
-                    type: string
-                hideChildrenInMenu:
-                    type: boolean
-                hideInBreadcrumb:
-                    type: boolean
-                hideInMenu:
-                    type: boolean
-                hideInTab:
-                    type: boolean
-                iframeSrc:
-                    type: string
-                link:
-                    type: string
-                keepAlive:
-                    type: boolean
-                maxNumOfOpenTab:
-                    type: string
-                noBasicLayout:
-                    type: boolean
-                openInNewWindow:
-                    type: boolean
-                ignoreAccess:
-                    type: boolean
-                authority:
-                    type: array
-                    items:
-                        type: string
-                fullPathKey:
-                    type: boolean
-                menuVisibleWithForbidden:
-                    type: boolean
-        api.admin.service.v1.MyOrganizationItem:
-            type: object
-            properties:
-                id:
-                    type: string
-                name:
-                    type: string
-                code:
-                    type: string
-                orderNo:
-                    type: integer
-                    format: int32
-                remark:
-                    type: string
-                status:
-                    type: integer
-                    format: int32
-                current:
-                    type: boolean
-                createTime:
-                    type: string
-                updateTime:
-                    type: string
-        api.admin.service.v1.OrganizationItem:
-            type: object
-            properties:
-                id:
-                    type: string
-                name:
-                    type: string
-                code:
-                    type: string
-                orderNo:
-                    type: integer
-                    format: int32
-                remark:
-                    type: string
-                status:
-                    type: integer
-                    format: int32
-                createTime:
-                    type: string
-                updateTime:
-                    type: string
-                memberCount:
-                    type: string
-                deptCount:
-                    type: string
-        api.admin.service.v1.OrganizationMemberItem:
-            type: object
-            properties:
-                userId:
-                    type: string
-                username:
-                    type: string
-                nickname:
-                    type: string
-                email:
-                    type: string
-                avatar:
-                    type: string
-                userStatus:
-                    type: integer
-                    format: int32
-                memberStatus:
-                    type: integer
-                    format: int32
-                primary:
-                    type: boolean
-                createTime:
-                    type: string
-        api.admin.service.v1.OrganizationPermissionCatalogReply:
-            type: object
-            properties:
-                organizationId:
-                    type: string
-                menus:
-                    type: array
-                    items:
-                        $ref: '#/components/schemas/api.admin.service.v1.SysMenuListItem'
-                resources:
-                    type: array
-                    items:
-                        $ref: '#/components/schemas/api.admin.service.v1.ResourceListItem'
-                scopedMenuIds:
-                    type: array
-                    items:
-                        type: integer
-                        format: int32
-                scopedResourceIds:
-                    type: array
-                    items:
-                        type: string
-        api.admin.service.v1.OrganizationPermissionScopeReply:
-            type: object
-            properties:
-                organizationId:
-                    type: string
-                menuIds:
-                    type: array
-                    items:
-                        type: integer
-                        format: int32
-                resourceIds:
-                    type: array
-                    items:
-                        type: string
-        api.admin.service.v1.ProjectionSourceStatusItem:
-            type: object
-            properties:
-                id:
-                    type: string
-                sourceService:
-                    type: string
-                syncMode:
-                    type: string
-                state:
-                    type: string
-                lastSnapshotRevision:
-                    type: string
-                lastSyncTime:
-                    type: string
-                lastError:
-                    type: string
-                description:
-                    type: string
-                createTime:
-                    type: string
-        api.admin.service.v1.ResourceListItem:
-            type: object
-            properties:
-                id:
-                    type: string
-                name:
-                    type: string
-                type:
-                    type: string
-                value:
-                    type: string
-                method:
-                    type: string
-                description:
-                    type: string
-        api.admin.service.v1.RoleListItem:
-            type: object
-            properties:
-                id:
-                    type: string
-                name:
-                    type: string
-                value:
-                    type: string
-                status:
-                    type: integer
-                    format: int32
-                orderNo:
-                    type: string
-                createTime:
-                    type: string
-                remark:
-                    type: string
-                permissions:
-                    type: array
-                    items:
-                        type: integer
-                        format: int32
-                dept:
-                    type: string
-                apiPermissions:
-                    type: array
-                    items:
-                        type: string
-                organizationId:
-                    type: string
-                dataScope:
-                    type: string
-                dataScopeDeptIds:
-                    type: array
-                    items:
-                        type: string
-        api.admin.service.v1.SaveOrganizationMembersRequest:
-            type: object
-            properties:
-                organizationId:
-                    type: string
-                userIds:
-                    type: array
-                    items:
-                        type: string
-        api.admin.service.v1.SaveOrganizationPermissionScopeRequest:
-            type: object
-            properties:
-                organizationId:
-                    type: string
-                menuIds:
-                    type: array
-                    items:
-                        type: integer
-                        format: int32
-                resourceIds:
-                    type: array
-                    items:
-                        type: string
-        api.admin.service.v1.ServiceRegistryItem:
-            type: object
-            properties:
-                id:
-                    type: string
-                serviceCode:
-                    type: string
-                serviceName:
-                    type: string
-                httpPrefix:
-                    type: string
-                grpcService:
-                    type: string
-                status:
-                    type: integer
-                    format: int32
-                projectionEnabled:
-                    type: boolean
-                description:
-                    type: string
-                createTime:
-                    type: string
-        api.admin.service.v1.SwitchCurrentOrganizationRequest:
-            type: object
-            properties:
-                organizationId:
-                    type: string
-        api.admin.service.v1.SysLogItem:
-            type: object
-            properties:
-                id:
-                    type: string
-                userId:
-                    type: string
-                userName:
-                    type: string
-                method:
-                    type: string
-                path:
-                    type: string
-                requestTime:
-                    type: string
-                ipAddress:
-                    type: string
-                ipLocation:
-                    type: string
-                latency:
-                    type: string
-                os:
-                    type: string
-                browser:
-                    type: string
-                resCode:
-                    type: integer
-                    format: int32
-                resStatus:
-                    type: boolean
-        api.admin.service.v1.SysMenuListItem:
-            type: object
-            properties:
-                id:
-                    type: integer
-                    format: int32
-                component:
-                    type: string
-                status:
-                    type: integer
-                    format: int32
-                authCode:
-                    type: string
-                name:
-                    type: string
-                path:
-                    type: string
-                pid:
-                    type: string
-                redirect:
-                    type: string
-                type:
-                    type: string
-                meta:
-                    $ref: '#/components/schemas/api.admin.service.v1.Meta'
-                children:
-                    type: array
-                    items:
-                        $ref: '#/components/schemas/api.admin.service.v1.SysMenuListItem'
-                createTime:
-                    type: string
-        api.admin.service.v1.UserDeptBindingItem:
-            type: object
-            properties:
-                id:
-                    type: string
-                userId:
-                    type: string
-                deptId:
-                    type: string
-                deptName:
-                    type: string
-                createTime:
-                    type: string
-                updateTime:
-                    type: string
-                organizationId:
-                    type: string
-        api.admin.service.v1.UserRoleBindingItem:
-            type: object
-            properties:
-                id:
-                    type: string
-                userId:
-                    type: string
-                roleId:
-                    type: string
-                createTime:
-                    type: string
-                updateTime:
-                    type: string
-                roleIds:
-                    type: array
-                    items:
-                        type: string
-                organizationId:
-                    type: string
-        api.admin.service.v1.WalkRouteItem:
-            type: object
-            properties:
-                url:
-                    type: string
-                method:
-                    type: string
-        api.auth.service.v1.GetAccessCodesReply:
-            type: object
-            properties:
-                accessCodeList:
-                    type: array
-                    items:
-                        type: string
-        api.auth.service.v1.LoginReply:
-            type: object
-            properties:
-                userId:
-                    type: string
-                accessToken:
-                    type: string
-                refreshToken:
-                    type: string
-                sessionId:
-                    type: string
-        api.auth.service.v1.LoginRequest:
-            type: object
-            properties:
-                username:
-                    type: string
-                password:
-                    type: string
-        api.common.service.v1.CopilotReply:
-            type: object
-            properties:
-                content:
-                    type: string
-        api.common.service.v1.CreateSiteMessageReply:
-            type: object
-            properties:
-                id:
-                    type: string
-                receiverCount:
-                    type: string
-                status:
-                    type: string
-                scheduledPublishTime:
-                    type: string
-                publishedTime:
-                    type: string
-                organizationId:
-                    type: string
-        api.common.service.v1.CreateSiteMessageRequest:
-            type: object
-            properties:
-                id:
-                    type: string
-                title:
-                    type: string
-                content:
-                    type: string
-                category:
-                    type: string
-                link:
-                    type: string
-                action:
-                    type: string
-                scheduledPublishTime:
-                    type: string
-        api.common.service.v1.File:
-            type: object
-            properties:
-                file:
-                    type: string
-                    format: bytes
-                fileName:
-                    type: string
-                fileSize:
-                    type: string
-        api.common.service.v1.GetMySiteMessageListReply:
-            type: object
-            properties:
-                items:
-                    type: array
-                    items:
-                        $ref: '#/components/schemas/api.common.service.v1.SiteMessageItem'
-                total:
-                    type: string
-        api.common.service.v1.GetMySiteMessageUnreadCountReply:
-            type: object
-            properties:
-                unreadCount:
-                    type: string
-        api.common.service.v1.GetSiteMessageManageListReply:
-            type: object
-            properties:
-                items:
-                    type: array
-                    items:
-                        $ref: '#/components/schemas/api.common.service.v1.SiteMessageManageItem'
-                total:
-                    type: string
-        api.common.service.v1.MarkAllSiteMessagesReadReply:
-            type: object
-            properties:
-                updatedCount:
-                    type: string
-        api.common.service.v1.MarkSiteMessageReadRequest:
-            type: object
-            properties:
-                messageId:
-                    type: string
-        api.common.service.v1.Message:
-            type: object
-            properties:
-                role:
-                    type: string
-                content:
-                    type: string
-        api.common.service.v1.Msg:
-            type: object
-            properties:
-                items:
-                    type: array
-                    items:
-                        $ref: '#/components/schemas/api.common.service.v1.Message'
-        api.common.service.v1.RecallSiteMessageRequest:
-            type: object
-            properties:
-                id:
-                    type: string
-        api.common.service.v1.SiteMessageItem:
-            type: object
-            properties:
-                id:
-                    type: string
-                title:
-                    type: string
-                content:
-                    type: string
-                isRead:
-                    type: boolean
-                link:
-                    type: string
-                senderId:
-                    type: string
-                senderName:
-                    type: string
-                createdTime:
-                    type: string
-                readTime:
-                    type: string
-                organizationId:
-                    type: string
-        api.common.service.v1.SiteMessageManageItem:
-            type: object
-            properties:
-                id:
-                    type: string
-                title:
-                    type: string
-                content:
-                    type: string
-                status:
-                    type: string
-                receiverCount:
-                    type: string
-                link:
-                    type: string
-                senderId:
-                    type: string
-                senderName:
-                    type: string
-                createdTime:
-                    type: string
-                updatedTime:
-                    type: string
-                scheduledPublishTime:
-                    type: string
-                publishedTime:
-                    type: string
-                recalledTime:
-                    type: string
-                organizationId:
-                    type: string
-        api.common.service.v1.UploadResponse:
-            type: object
-            properties:
-                fileInfoId:
-                    type: string
-                fullUrl:
-                    type: string
-                url:
-                    type: string
-        api.user.service.v1.ChangePasswordRequest:
-            type: object
-            properties:
-                userId:
-                    type: string
-                passwordOld:
-                    type: string
-                passwordNew:
-                    type: string
-        api.user.service.v1.GetUserInfoReply:
-            type: object
-            properties:
-                userId:
-                    type: string
-                username:
-                    type: string
-                nickname:
-                    type: string
-                avatar:
-                    type: string
-                email:
-                    type: string
-                remark:
-                    type: string
-                status:
-                    type: integer
-                    format: int32
-        api.user.service.v1.GetUserListReply:
-            type: object
-            properties:
-                items:
-                    type: array
-                    items:
-                        $ref: '#/components/schemas/api.user.service.v1.UserListItem'
-                total:
-                    type: string
-        api.user.service.v1.IsUserExistsReply:
-            type: object
-            properties:
-                data:
-                    type: boolean
-        api.user.service.v1.UserListItem:
-            type: object
-            properties:
-                id:
-                    type: string
-                username:
-                    type: string
-                email:
-                    type: string
-                nickname:
-                    type: string
-                createTime:
-                    type: string
-                remark:
-                    type: string
-                status:
-                    type: integer
-                    format: int32
-                dept:
-                    type: string
-                avatar:
-                    type: string
-                password:
-                    type: string
+  schemas:
+    api.admin.service.v1.ApiListItem:
+      type: object
+      properties:
+        id:
+          type: string
+        path:
+          type: string
+        method:
+          type: string
+        description:
+          type: string
+        module:
+          type: string
+        moduleDescription:
+          type: string
+        resourcesGroup:
+          type: string
+    api.admin.service.v1.CurrentOrganizationReply:
+      type: object
+      properties:
+        current:
+          $ref: '#/components/schemas/api.admin.service.v1.MyOrganizationItem'
+        currentOrganizationId:
+          type: string
+    api.admin.service.v1.CurrentUserMenuItem:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int32
+        component:
+          type: string
+        status:
+          type: integer
+          format: int32
+        authCode:
+          type: string
+        name:
+          type: string
+        path:
+          type: string
+        pid:
+          type: string
+        redirect:
+          type: string
+        type:
+          type: string
+        meta:
+          $ref: '#/components/schemas/api.admin.service.v1.Meta'
+        children:
+          type: array
+          items:
+            $ref: '#/components/schemas/api.admin.service.v1.CurrentUserMenuItem'
+        createTime:
+          type: string
+    api.admin.service.v1.DeptListItem:
+      type: object
+      properties:
+        id:
+          type: string
+        pid:
+          type: string
+        name:
+          type: string
+        orderNo:
+          type: integer
+          format: int32
+        remark:
+          type: string
+        status:
+          type: integer
+          format: int32
+        createTime:
+          type: string
+        children:
+          type: array
+          items:
+            $ref: '#/components/schemas/api.admin.service.v1.DeptListItem'
+        organizationId:
+          type: string
+    api.admin.service.v1.GetApiListByPageReply:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/api.admin.service.v1.ApiListItem'
+        total:
+          type: string
+    api.admin.service.v1.GetCurrentUserMenusReply:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/api.admin.service.v1.CurrentUserMenuItem'
+    api.admin.service.v1.GetDeptListReply:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/api.admin.service.v1.DeptListItem'
+        total:
+          type: string
+    api.admin.service.v1.GetMyOrganizationsReply:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/api.admin.service.v1.MyOrganizationItem'
+        currentOrganizationId:
+          type: string
+    api.admin.service.v1.GetOrganizationListReply:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/api.admin.service.v1.OrganizationItem'
+        total:
+          type: string
+        canManageOrganizations:
+          type: boolean
+    api.admin.service.v1.GetOrganizationMembersReply:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/api.admin.service.v1.OrganizationMemberItem'
+        total:
+          type: string
+    api.admin.service.v1.GetProjectionSourceStatusListReply:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/api.admin.service.v1.ProjectionSourceStatusItem'
+        total:
+          type: string
+    api.admin.service.v1.GetResourceListByPageReply:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/api.admin.service.v1.ResourceListItem'
+        total:
+          type: string
+    api.admin.service.v1.GetRoleListByPageReply:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/api.admin.service.v1.RoleListItem'
+        total:
+          type: string
+    api.admin.service.v1.GetServiceRegistryListReply:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/api.admin.service.v1.ServiceRegistryItem'
+        total:
+          type: string
+    api.admin.service.v1.GetSysLogInfoReply:
+      type: object
+      properties:
+        id:
+          type: string
+        userId:
+          type: string
+        userName:
+          type: string
+        isLogin:
+          type: boolean
+        sessionId:
+          type: string
+        method:
+          type: string
+        path:
+          type: string
+        requestTime:
+          type: string
+        ipAddress:
+          type: string
+        ipLocation:
+          type: string
+        latency:
+          type: string
+        os:
+          type: string
+        browser:
+          type: string
+        userAgent:
+          type: string
+        header:
+          type: string
+        getParams:
+          type: string
+        postData:
+          type: string
+        resCode:
+          type: integer
+          format: int32
+        reason:
+          type: string
+        resStatus:
+          type: boolean
+        stack:
+          type: string
+        createTime:
+          type: string
+    api.admin.service.v1.GetSysLogListReply:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/api.admin.service.v1.SysLogItem'
+        total:
+          type: string
+    api.admin.service.v1.GetSysMenuListReply:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/api.admin.service.v1.SysMenuListItem'
+        total:
+          type: string
+    api.admin.service.v1.GetWalkRouteReply:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/api.admin.service.v1.WalkRouteItem'
+    api.admin.service.v1.IsMenuNameExistsReply:
+      type: object
+      properties:
+        data:
+          type: boolean
+    api.admin.service.v1.IsMenuPathExistsReply:
+      type: object
+      properties:
+        data:
+          type: boolean
+    api.admin.service.v1.ListUnregisteredWalkRoutesReply:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/api.admin.service.v1.UnregisteredWalkRouteItem'
+        total:
+          type: string
+    api.admin.service.v1.ListUserRoleBindingsReply:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/api.admin.service.v1.UserRoleBindingItem'
+    api.admin.service.v1.Meta:
+      type: object
+      properties:
+        order:
+          type: string
+        icon:
+          type: string
+        title:
+          type: string
+        activeIcon:
+          type: string
+        activePath:
+          type: string
+        affixTab:
+          type: boolean
+        affixTabOrder:
+          type: string
+        badge:
+          type: string
+        badgeType:
+          type: string
+        badgeVariants:
+          type: string
+        hideChildrenInMenu:
+          type: boolean
+        hideInBreadcrumb:
+          type: boolean
+        hideInMenu:
+          type: boolean
+        hideInTab:
+          type: boolean
+        iframeSrc:
+          type: string
+        link:
+          type: string
+        keepAlive:
+          type: boolean
+        maxNumOfOpenTab:
+          type: string
+        noBasicLayout:
+          type: boolean
+        openInNewWindow:
+          type: boolean
+        ignoreAccess:
+          type: boolean
+        authority:
+          type: array
+          items:
+            type: string
+        fullPathKey:
+          type: boolean
+        menuVisibleWithForbidden:
+          type: boolean
+    api.admin.service.v1.MyOrganizationItem:
+      type: object
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        code:
+          type: string
+        orderNo:
+          type: integer
+          format: int32
+        remark:
+          type: string
+        status:
+          type: integer
+          format: int32
+        current:
+          type: boolean
+        createTime:
+          type: string
+        updateTime:
+          type: string
+    api.admin.service.v1.OrganizationItem:
+      type: object
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        code:
+          type: string
+        orderNo:
+          type: integer
+          format: int32
+        remark:
+          type: string
+        status:
+          type: integer
+          format: int32
+        createTime:
+          type: string
+        updateTime:
+          type: string
+        memberCount:
+          type: string
+        deptCount:
+          type: string
+    api.admin.service.v1.OrganizationMemberItem:
+      type: object
+      properties:
+        userId:
+          type: string
+        username:
+          type: string
+        nickname:
+          type: string
+        email:
+          type: string
+        avatar:
+          type: string
+        userStatus:
+          type: integer
+          format: int32
+        memberStatus:
+          type: integer
+          format: int32
+        primary:
+          type: boolean
+        createTime:
+          type: string
+    api.admin.service.v1.OrganizationPermissionCatalogReply:
+      type: object
+      properties:
+        organizationId:
+          type: string
+        menus:
+          type: array
+          items:
+            $ref: '#/components/schemas/api.admin.service.v1.SysMenuListItem'
+        resources:
+          type: array
+          items:
+            $ref: '#/components/schemas/api.admin.service.v1.ResourceListItem'
+        scopedMenuIds:
+          type: array
+          items:
+            type: integer
+            format: int32
+        scopedResourceIds:
+          type: array
+          items:
+            type: string
+    api.admin.service.v1.OrganizationPermissionScopeReply:
+      type: object
+      properties:
+        organizationId:
+          type: string
+        menuIds:
+          type: array
+          items:
+            type: integer
+            format: int32
+        resourceIds:
+          type: array
+          items:
+            type: string
+    api.admin.service.v1.ProjectionSourceStatusItem:
+      type: object
+      properties:
+        id:
+          type: string
+        sourceService:
+          type: string
+        syncMode:
+          type: string
+        state:
+          type: string
+        lastSnapshotRevision:
+          type: string
+        lastSyncTime:
+          type: string
+        lastError:
+          type: string
+        description:
+          type: string
+        createTime:
+          type: string
+    api.admin.service.v1.ResourceListItem:
+      type: object
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        type:
+          type: string
+        value:
+          type: string
+        method:
+          type: string
+        description:
+          type: string
+    api.admin.service.v1.RoleListItem:
+      type: object
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        value:
+          type: string
+        status:
+          type: integer
+          format: int32
+        orderNo:
+          type: string
+        createTime:
+          type: string
+        remark:
+          type: string
+        permissions:
+          type: array
+          items:
+            type: integer
+            format: int32
+        dept:
+          type: string
+        apiPermissions:
+          type: array
+          items:
+            type: string
+        organizationId:
+          type: string
+        dataScope:
+          type: string
+        dataScopeDeptIds:
+          type: array
+          items:
+            type: string
+    api.admin.service.v1.SaveOrganizationMembersRequest:
+      type: object
+      properties:
+        organizationId:
+          type: string
+        userIds:
+          type: array
+          items:
+            type: string
+    api.admin.service.v1.SaveOrganizationPermissionScopeRequest:
+      type: object
+      properties:
+        organizationId:
+          type: string
+        menuIds:
+          type: array
+          items:
+            type: integer
+            format: int32
+        resourceIds:
+          type: array
+          items:
+            type: string
+    api.admin.service.v1.ServiceRegistryItem:
+      type: object
+      properties:
+        id:
+          type: string
+        serviceCode:
+          type: string
+        serviceName:
+          type: string
+        httpPrefix:
+          type: string
+        grpcService:
+          type: string
+        status:
+          type: integer
+          format: int32
+        projectionEnabled:
+          type: boolean
+        description:
+          type: string
+        createTime:
+          type: string
+    api.admin.service.v1.SwitchCurrentOrganizationRequest:
+      type: object
+      properties:
+        organizationId:
+          type: string
+    api.admin.service.v1.SysLogItem:
+      type: object
+      properties:
+        id:
+          type: string
+        userId:
+          type: string
+        userName:
+          type: string
+        method:
+          type: string
+        path:
+          type: string
+        requestTime:
+          type: string
+        ipAddress:
+          type: string
+        ipLocation:
+          type: string
+        latency:
+          type: string
+        os:
+          type: string
+        browser:
+          type: string
+        resCode:
+          type: integer
+          format: int32
+        resStatus:
+          type: boolean
+    api.admin.service.v1.SysMenuListItem:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int32
+        component:
+          type: string
+        status:
+          type: integer
+          format: int32
+        authCode:
+          type: string
+        name:
+          type: string
+        path:
+          type: string
+        pid:
+          type: string
+        redirect:
+          type: string
+        type:
+          type: string
+        meta:
+          $ref: '#/components/schemas/api.admin.service.v1.Meta'
+        children:
+          type: array
+          items:
+            $ref: '#/components/schemas/api.admin.service.v1.SysMenuListItem'
+        createTime:
+          type: string
+    api.admin.service.v1.UnregisteredWalkRouteItem:
+      type: object
+      properties:
+        path:
+          type: string
+        method:
+          type: string
+        description:
+          type: string
+        module:
+          type: string
+        moduleDescription:
+          type: string
+        resourcesGroup:
+          type: string
+    api.admin.service.v1.UserDeptBindingItem:
+      type: object
+      properties:
+        id:
+          type: string
+        userId:
+          type: string
+        deptId:
+          type: string
+        deptName:
+          type: string
+        createTime:
+          type: string
+        updateTime:
+          type: string
+        organizationId:
+          type: string
+    api.admin.service.v1.UserRoleBindingItem:
+      type: object
+      properties:
+        id:
+          type: string
+        userId:
+          type: string
+        roleId:
+          type: string
+        createTime:
+          type: string
+        updateTime:
+          type: string
+        roleIds:
+          type: array
+          items:
+            type: string
+        organizationId:
+          type: string
+    api.admin.service.v1.WalkRouteItem:
+      type: object
+      properties:
+        url:
+          type: string
+        method:
+          type: string
+    api.auth.service.v1.GetAccessCodesReply:
+      type: object
+      properties:
+        accessCodeList:
+          type: array
+          items:
+            type: string
+    api.auth.service.v1.LoginReply:
+      type: object
+      properties:
+        userId:
+          type: string
+        accessToken:
+          type: string
+        refreshToken:
+          type: string
+        sessionId:
+          type: string
+    api.auth.service.v1.LoginRequest:
+      type: object
+      properties:
+        username:
+          type: string
+        password:
+          type: string
+    api.common.service.v1.CopilotReply:
+      type: object
+      properties:
+        content:
+          type: string
+    api.common.service.v1.CreateSiteMessageReply:
+      type: object
+      properties:
+        id:
+          type: string
+        receiverCount:
+          type: string
+        status:
+          type: string
+        scheduledPublishTime:
+          type: string
+        publishedTime:
+          type: string
+        organizationId:
+          type: string
+    api.common.service.v1.CreateSiteMessageRequest:
+      type: object
+      properties:
+        id:
+          type: string
+        title:
+          type: string
+        content:
+          type: string
+        category:
+          type: string
+        link:
+          type: string
+        action:
+          type: string
+        scheduledPublishTime:
+          type: string
+    api.common.service.v1.File:
+      type: object
+      properties:
+        file:
+          type: string
+          format: bytes
+        fileName:
+          type: string
+        fileSize:
+          type: string
+    api.common.service.v1.GetMySiteMessageListReply:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/api.common.service.v1.SiteMessageItem'
+        total:
+          type: string
+    api.common.service.v1.GetMySiteMessageUnreadCountReply:
+      type: object
+      properties:
+        unreadCount:
+          type: string
+    api.common.service.v1.GetSiteMessageManageListReply:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/api.common.service.v1.SiteMessageManageItem'
+        total:
+          type: string
+    api.common.service.v1.MarkAllSiteMessagesReadReply:
+      type: object
+      properties:
+        updatedCount:
+          type: string
+    api.common.service.v1.MarkSiteMessageReadRequest:
+      type: object
+      properties:
+        messageId:
+          type: string
+    api.common.service.v1.Message:
+      type: object
+      properties:
+        role:
+          type: string
+        content:
+          type: string
+    api.common.service.v1.Msg:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/api.common.service.v1.Message'
+    api.common.service.v1.RecallSiteMessageRequest:
+      type: object
+      properties:
+        id:
+          type: string
+    api.common.service.v1.SiteMessageItem:
+      type: object
+      properties:
+        id:
+          type: string
+        title:
+          type: string
+        content:
+          type: string
+        isRead:
+          type: boolean
+        link:
+          type: string
+        senderId:
+          type: string
+        senderName:
+          type: string
+        createdTime:
+          type: string
+        readTime:
+          type: string
+        organizationId:
+          type: string
+    api.common.service.v1.SiteMessageManageItem:
+      type: object
+      properties:
+        id:
+          type: string
+        title:
+          type: string
+        content:
+          type: string
+        status:
+          type: string
+        receiverCount:
+          type: string
+        link:
+          type: string
+        senderId:
+          type: string
+        senderName:
+          type: string
+        createdTime:
+          type: string
+        updatedTime:
+          type: string
+        scheduledPublishTime:
+          type: string
+        publishedTime:
+          type: string
+        recalledTime:
+          type: string
+        organizationId:
+          type: string
+    api.common.service.v1.UploadResponse:
+      type: object
+      properties:
+        fileInfoId:
+          type: string
+        fullUrl:
+          type: string
+        url:
+          type: string
+    api.user.service.v1.ChangePasswordRequest:
+      type: object
+      properties:
+        userId:
+          type: string
+        passwordOld:
+          type: string
+        passwordNew:
+          type: string
+    api.user.service.v1.GetUserInfoReply:
+      type: object
+      properties:
+        userId:
+          type: string
+        username:
+          type: string
+        nickname:
+          type: string
+        avatar:
+          type: string
+        email:
+          type: string
+        remark:
+          type: string
+        status:
+          type: integer
+          format: int32
+    api.user.service.v1.GetUserListReply:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/api.user.service.v1.UserListItem'
+        total:
+          type: string
+    api.user.service.v1.IsUserExistsReply:
+      type: object
+      properties:
+        data:
+          type: boolean
+    api.user.service.v1.UserListItem:
+      type: object
+      properties:
+        id:
+          type: string
+        username:
+          type: string
+        email:
+          type: string
+        nickname:
+          type: string
+        createTime:
+          type: string
+        remark:
+          type: string
+        status:
+          type: integer
+          format: int32
+        dept:
+          type: string
+        avatar:
+          type: string
+        password:
+          type: string
 tags:
-    - name: AdminService
-    - name: AuthService
-    - name: CommonService
-    - name: SSEService
-    - name: UploadService
-    - name: UserService
+  - name: AdminService
+  - name: AuthService
+  - name: CommonService
+  - name: SSEService
+  - name: UploadService
+  - name: UserService

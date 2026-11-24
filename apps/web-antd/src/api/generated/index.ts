@@ -26,6 +26,7 @@ export type { api_admin_service_v1_GetSysMenuListReply } from './models/api_admi
 export type { api_admin_service_v1_GetWalkRouteReply } from './models/api_admin_service_v1_GetWalkRouteReply';
 export type { api_admin_service_v1_IsMenuNameExistsReply } from './models/api_admin_service_v1_IsMenuNameExistsReply';
 export type { api_admin_service_v1_IsMenuPathExistsReply } from './models/api_admin_service_v1_IsMenuPathExistsReply';
+export type { api_admin_service_v1_ListUnregisteredWalkRoutesReply } from './models/api_admin_service_v1_ListUnregisteredWalkRoutesReply';
 export type { api_admin_service_v1_ListUserRoleBindingsReply } from './models/api_admin_service_v1_ListUserRoleBindingsReply';
 export type { api_admin_service_v1_Meta } from './models/api_admin_service_v1_Meta';
 export type { api_admin_service_v1_MyOrganizationItem } from './models/api_admin_service_v1_MyOrganizationItem';
@@ -42,6 +43,7 @@ export type { api_admin_service_v1_ServiceRegistryItem } from './models/api_admi
 export type { api_admin_service_v1_SwitchCurrentOrganizationRequest } from './models/api_admin_service_v1_SwitchCurrentOrganizationRequest';
 export type { api_admin_service_v1_SysLogItem } from './models/api_admin_service_v1_SysLogItem';
 export type { api_admin_service_v1_SysMenuListItem } from './models/api_admin_service_v1_SysMenuListItem';
+export type { api_admin_service_v1_UnregisteredWalkRouteItem } from './models/api_admin_service_v1_UnregisteredWalkRouteItem';
 export type { api_admin_service_v1_UserDeptBindingItem } from './models/api_admin_service_v1_UserDeptBindingItem';
 export type { api_admin_service_v1_UserRoleBindingItem } from './models/api_admin_service_v1_UserRoleBindingItem';
 export type { api_admin_service_v1_WalkRouteItem } from './models/api_admin_service_v1_WalkRouteItem';

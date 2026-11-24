@@ -8,7 +8,7 @@ import { useVbenModal } from '@vben/common-ui';
 import { useVbenForm } from '#/adapter/form';
 import { AddApi, UpdateApi } from '#/api/system/api';
 
-import { formSchemas } from './schemas';
+import { createApiFormSchemas } from './schemas';
 
 defineOptions({
   name: 'FormModelDemo',
@@ -19,7 +19,9 @@ const id = ref();
 
 const [Form, formApi] = useVbenForm({
   showDefaultActions: false,
-  ...formSchemas,
+  ...createApiFormSchemas((_serviceCode, serviceName) => {
+    void formApi.setValues({ moduleDescription: serviceName }, false);
+  }),
 });
 
 function isPlainEmptyObject(obj: unknown): obj is Record<string, never> {

@@ -1,12 +1,25 @@
 import type {
   api_admin_service_v1_ApiListItem,
   api_admin_service_v1_GetWalkRouteReply,
+  api_admin_service_v1_ListUnregisteredWalkRoutesReply,
+  api_admin_service_v1_UnregisteredWalkRouteItem,
 } from '#/api/generated';
 
 import { AdminServiceService } from '#/api/generated';
 
 export type ApiListItem = api_admin_service_v1_ApiListItem;
 export type GetWalkRouteReply = api_admin_service_v1_GetWalkRouteReply;
+export type UnregisteredWalkRouteItem =
+  api_admin_service_v1_UnregisteredWalkRouteItem;
+
+export interface UnregisteredWalkRoute {
+  path: string;
+  method: string;
+  description: string;
+  module: string;
+  moduleDescription: string;
+  resourcesGroup: string;
+}
 
 export interface GetApiParams {
   currentPage: number | string;
@@ -69,6 +82,51 @@ function toApiRequestBody(data: ApiListItem): api_admin_service_v1_ApiListItem {
 
 export async function GetWalkRoute() {
   return AdminServiceService.adminServiceGetWalkRoute();
+}
+
+let walkRoutePromise: null | Promise<api_admin_service_v1_GetWalkRouteReply> =
+  null;
+
+export async function GetWalkRouteCached() {
+  if (!walkRoutePromise) {
+    walkRoutePromise = AdminServiceService.adminServiceGetWalkRoute().catch(
+      (error) => {
+        walkRoutePromise = null;
+        throw error;
+      },
+    );
+  }
+  return walkRoutePromise;
+}
+
+export function InvalidateWalkRouteCache() {
+  walkRoutePromise = null;
+}
+
+export async function ListUnregisteredWalkRoutes(): Promise<{
+  items: UnregisteredWalkRoute[];
+  total: number;
+}> {
+  const reply: api_admin_service_v1_ListUnregisteredWalkRoutesReply =
+    await AdminServiceService.adminServiceListUnregisteredWalkRoutes();
+  return {
+    items: (reply.items ?? []).map((item) => {
+      const record = asRecord(item);
+      return {
+        path: readString(record, 'path'),
+        method: readString(record, 'method'),
+        description: readString(record, 'description'),
+        module: readString(record, 'module'),
+        moduleDescription: readString(
+          record,
+          'moduleDescription',
+          'module_description',
+        ),
+        resourcesGroup: readString(record, 'resourcesGroup', 'resources_group'),
+      };
+    }),
+    total: Number(reply.total ?? 0),
+  };
 }
 
 export async function GetApiList(params: GetApiParams) {

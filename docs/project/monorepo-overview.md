@@ -52,7 +52,7 @@
 
 | 文件 | 前缀 | 后端服务 | 说明 |
 | --- | --- | --- | --- |
-| `src/api/system/api.ts` | `/admin-api/v1/apis`、`/admin-api/v1/walk-routes` | admin | API 目录和 walk-routes |
+| `src/api/system/api.ts` | `/admin-api/v1/apis`、`/admin-api/v1/walk-routes` | admin | API 目录、walk-routes 和未登记路由扫描 |
 | `src/api/system/organization.ts` | `/admin-api/v1/organizations*` | admin | 组织管理、组织成员；人员管理页按当前组织读取成员 |
 | `src/api/system/dept.ts` | `/admin-api/v1/depts` | admin | 部门，按组织筛选 |
 | `src/api/system/log.ts` | `/admin-api/v1/logs` | admin | 系统日志 |
