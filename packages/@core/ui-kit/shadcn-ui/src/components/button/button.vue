@@ -35,8 +35,8 @@ const isDisabled = computed(() => {
   >
     <LoaderCircle
       v-if="loading"
-      class="text-md mr-2 size-4 shrink-0 animate-spin"
+      class="text-md me-2 size-4 shrink-0 animate-spin"
     />
-    <slot></slot>
+    <slot />
   </Primitive>
 </template>

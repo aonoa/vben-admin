@@ -54,3 +54,10 @@
 - Updated local AI Copilot, dashboard charts, system forms, and generated request client for upstream form/modal generics, echarts options, ant-design-x timestamps, and nullable API path handling.
 - Unified role generation in all apps and playground to consume normalized `userStore.userRoles` instead of raw backend role objects.
 - Verification: `pnpm install --no-frozen-lockfile`, `pnpm check:type` (46/46), `pnpm run build:antd`, targeted Vitest (7/7), `pnpm check:dep`; `pnpm check:circular` reports upstream form-ui/vxe-table cycles, and pre-commit stylelint currently rejects upstream Tailwind `@apply` utilities via `at-rule-prelude-no-invalid`.
+
+## 2026-12-24
+
+- Merged upstream `up/main` at `872fa534` into the monolithic frontend `main` branch while preserving the local `/basic-api/*` API context.
+- Resolved the `vben-layout.vue` conflict by keeping the upstream content-overlay viewport implementation and the existing content slot API.
+- Verification: `pnpm check:type` (46/46), `pnpm build:antd`, and the targeted layout content-overlay test (1/1) pass.
+- The broad unit-test run used an invalid filter invocation and executed the full suite; 10 tests failed with localStorage and drawer-interaction errors under unsupported Node `v26.15.0`. Re-running the intended overlay test directly passed.
