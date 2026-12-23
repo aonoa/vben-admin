@@ -26,7 +26,6 @@ import { openWindow } from '@vben/utils';
 import { Select } from 'ant-design-vue';
 
 import FloatingAICopilotWrapper from '#/adapter/component/copilot/FloatingAICopilotWrapper.vue';
-import Live2D from '#/adapter/component/Live2D.vue';
 import {
   getMySiteMessageList,
   markAllSiteMessagesRead,
@@ -347,5 +346,5 @@ onBeforeUnmount(() => {
   <!--  />-->
   <!-- 使用包装组件 -->
   <FloatingAICopilotWrapper />
-  <Live2D />
+  <!-- <Live2D /> -->
 </template>

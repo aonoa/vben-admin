@@ -449,14 +449,22 @@ onMounted(async () => {
                       <div
                         class="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-[var(--ant-color-text-description)]"
                       >
-                        <span>发布人：{{
+                        <span
+                          >发布人：{{
                             getPublisherLabel(item.senderName, item.senderId)
-                          }}</span>
-                        <span>创建时间：{{ formatDate(item.createdTime) }}</span>
-                        <span>状态：{{ getManageStatusLabel(item.status) }}</span>
-                        <span>最后更新时间：{{
+                          }}</span
+                        >
+                        <span
+                          >创建时间：{{ formatDate(item.createdTime) }}</span
+                        >
+                        <span
+                          >状态：{{ getManageStatusLabel(item.status) }}</span
+                        >
+                        <span
+                          >最后更新时间：{{
                             formatDate(item.updatedTime)
-                          }}</span>
+                          }}</span
+                        >
                         <span v-if="item.status === 'scheduled'">
                           计划发布时间：{{
                             formatDate(item.scheduledPublishTime)

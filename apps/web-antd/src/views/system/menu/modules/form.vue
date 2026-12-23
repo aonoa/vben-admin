@@ -24,7 +24,10 @@ import {
   SystemMenuApi,
   updateMenu,
 } from '#/api/system/menu';
-import { pickMenuMutationPayload, toMenuFormValues } from '#/api/system/menu-payload';
+import {
+  pickMenuMutationPayload,
+  toMenuFormValues,
+} from '#/api/system/menu-payload';
 import { $t } from '#/locales';
 import { componentKeys } from '#/router/routes';
 

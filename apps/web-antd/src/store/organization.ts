@@ -2,7 +2,10 @@ import { computed, ref } from 'vue';
 
 import { defineStore } from 'pinia';
 
-import { getMyOrganizations, switchCurrentOrganization } from '#/api/system/organization';
+import {
+  getMyOrganizations,
+  switchCurrentOrganization,
+} from '#/api/system/organization';
 import type { MyOrganizationItem } from '#/api/system/organization';
 
 export const useOrganizationStore = defineStore(

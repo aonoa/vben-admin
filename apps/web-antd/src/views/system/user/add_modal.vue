@@ -147,7 +147,7 @@ const [Modal, modalApi] = useVbenModal({
       const { deptId, role, roleIds, roleNames, ...userData } = data;
       const selectedRoleIds =
         roleIds ??
-        (Array.isArray(role) ? role : (role === undefined ? [] : [role]));
+        (Array.isArray(role) ? role : role === undefined ? [] : [role]);
       void roleNames;
       try {
         const savedUser = id.value

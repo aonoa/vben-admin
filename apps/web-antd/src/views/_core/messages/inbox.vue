@@ -301,9 +301,11 @@ watch(
                     <div
                       class="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-[var(--ant-color-text-description)]"
                     >
-                      <span>发送人：{{
+                      <span
+                        >发送人：{{
                           getPublisherLabel(item.senderName, item.senderId)
-                        }}</span>
+                        }}</span
+                      >
                       <span>发送时间：{{ formatDate(item.createdTime) }}</span>
                       <span>状态：{{ item.isRead ? '已读' : '未读' }}</span>
                       <span v-if="item.isRead">
