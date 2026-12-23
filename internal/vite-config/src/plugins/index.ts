@@ -14,12 +14,19 @@ import viteVueJsx from '@vitejs/plugin-vue-jsx';
 import { visualizer as viteVisualizerPlugin } from 'rollup-plugin-visualizer';
 import viteDtsPlugin from 'unplugin-dts/vite';
 import viteCompressPlugin from 'vite-plugin-compression';
-import { createHtmlPlugin as viteHtmlPlugin } from 'vite-plugin-html';
 import { VitePWA } from 'vite-plugin-pwa';
 import viteVueDevTools from 'vite-plugin-vue-devtools';
 
 import { viteArchiverPlugin } from './archiver';
+import {
+  injectCssLayerOrder,
+  THIRD_PARTY_CSS_LAYER_RULES,
+  viteCssLayerPlugin,
+} from './css-layer';
+import { viteDayjsPlugin } from './dayjs';
 import { viteExtraAppConfigPlugin } from './extra-app-config';
+import { viteFormFieldSlotMigrationWarningPlugin } from './form-field-slot-migration-warning';
+import { viteHtmlPlugin } from './html';
 import { viteImportMapPlugin } from './importmap';
 import { viteInjectAppLoadingPlugin } from './inject-app-loading';
 import { viteMetadataPlugin } from './inject-metadata';
@@ -105,6 +112,7 @@ async function loadApplicationPlugins(
     compressTypes,
     extraAppConfig,
     html,
+    dayjs,
     i18n,
     importmap,
     importmapOptions,
@@ -125,12 +133,23 @@ async function loadApplicationPlugins(
   return await loadConditionPlugins([
     ...commonPlugins,
     {
+      // 第三方库样式统一包层（vxe-table / vxe-pc-ui / tippy.js /
+      // vue-json-pretty → vxe / lib 层），使 Tailwind 工具类与 vben 自有
+      // 组件样式可以覆盖；层序见 css-layer.ts 与 theme.css。
+      condition: true,
+      plugins: () => viteCssLayerPlugin(THIRD_PARTY_CSS_LAYER_RULES),
+    },
+    {
       condition: i18n,
       plugins: async () => {
         return [
           viteVueI18nPlugin({
             compositionOnly: true,
             fullInstall: true,
+            include: [
+              '**/src/locales/langs/**/*.json',
+              '**/packages/locales/src/langs/**/*.json',
+            ],
             runtimeOnly: true,
           }),
         ];
@@ -143,10 +162,12 @@ async function loadApplicationPlugins(
       },
     },
     {
+      condition: !isBuild,
+      plugins: () => [viteFormFieldSlotMigrationWarningPlugin()],
+    },
+    {
       condition: vxeTableLazyImport,
-      plugins: async () => {
-        return [await viteVxeTableImportsPlugin()];
-      },
+      plugins: () => [viteVxeTableImportsPlugin()],
     },
     {
       condition: nitroMock,
@@ -199,7 +220,7 @@ async function loadApplicationPlugins(
     },
     {
       condition: !!html,
-      plugins: () => [viteHtmlPlugin({ minify: true })],
+      plugins: () => [viteHtmlPlugin(typeof html === 'object' ? html : {})],
     },
     {
       condition: isBuild && importmap,
@@ -218,6 +239,10 @@ async function loadApplicationPlugins(
       plugins: async () => {
         return [await viteArchiverPlugin(archiverPluginOptions)];
       },
+    },
+    {
+      condition: dayjs,
+      plugins: () => [viteDayjsPlugin()],
     },
   ]);
 }
@@ -243,10 +268,14 @@ async function loadLibraryPlugins(
 }
 
 export {
+  injectCssLayerOrder,
   loadApplicationPlugins,
   loadLibraryPlugins,
+  THIRD_PARTY_CSS_LAYER_RULES,
   viteArchiverPlugin,
   viteCompressPlugin,
+  viteCssLayerPlugin,
+  viteDayjsPlugin,
   viteDtsPlugin,
   viteHtmlPlugin,
   viteVisualizerPlugin,

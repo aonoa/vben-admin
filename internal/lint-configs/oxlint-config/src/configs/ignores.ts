@@ -1,18 +1,15 @@
-import type { OxlintConfig } from 'oxlint';
+const oxlintIgnorePatterns: string[] = [
+  '**/dist/**',
+  '**/node_modules/**',
+  '**/generated/**',
+  'docs/**',
+  'playground/public/**',
+  '**/*.json',
+  '**/*.md',
+  '**/*.svg',
+  '**/*.yaml',
+  '**/*.yml',
+  'packages/@core/ui-kit/shadcn-ui/src/ui/**',
+];
 
-const ignores: OxlintConfig = {
-  ignorePatterns: [
-    '**/dist/**',
-    '**/node_modules/**',
-    '**/generated/**',
-    'docs/**',
-    'playground/public/**',
-    '**/*.json',
-    '**/*.md',
-    '**/*.svg',
-    '**/*.yaml',
-    '**/*.yml',
-  ],
-};
-
-export { ignores };
+export { oxlintIgnorePatterns };

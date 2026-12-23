@@ -15,10 +15,10 @@ export namespace AuthApi {
   }
 
   export interface RefreshTokenResult {
-    data: string;
-    status: number;
     accessToken: string;
     refreshToken: string;
+    userId: string;
+    sessionId?: string;
   }
 }
 
@@ -35,10 +35,9 @@ export async function loginApi(data: AuthApi.LoginParams) {
 export async function refreshTokenApi() {
   return requestClient.post<AuthApi.RefreshTokenResult>(
     '/auth-api/v1/refresh',
+    undefined,
     {
       withCredentials: true,
-    },
-    {
       headers: {
         'X-Action': 'refreshToken',
       },
@@ -50,7 +49,7 @@ export async function refreshTokenApi() {
  * 退出登录
  */
 export async function logoutApi() {
-  return requestClient.post('/auth-api/v1/logout', {
+  return requestClient.post('/auth-api/v1/logout', undefined, {
     withCredentials: true,
   });
 }

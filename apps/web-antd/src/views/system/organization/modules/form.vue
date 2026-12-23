@@ -31,7 +31,7 @@ function isPlainEmptyObject(obj: unknown): obj is Record<string, never> {
   );
 }
 
-const [Modal, modalApi] = useVbenModal({
+const [Modal, modalApi] = useVbenModal<OrganizationItem>({
   destroyOnClose: true,
   fullscreenButton: false,
   onCancel() {
@@ -59,8 +59,8 @@ const [Modal, modalApi] = useVbenModal({
       return;
     }
     formApi.resetForm();
-    const data = modalApi.getData<OrganizationItem>();
-    if (isPlainEmptyObject(data)) {
+    const data = modalApi.getData();
+    if (!data || isPlainEmptyObject(data)) {
       id.value = undefined;
       modalApi.setState({ title: '新增组织' });
       formApi.setValues({ status: 1 }, false);

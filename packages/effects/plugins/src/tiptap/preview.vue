@@ -17,7 +17,8 @@ const contentMinHeight = computed(() =>
 );
 const previewClass = computed(() =>
   cn(
-    'text-foreground vben-tiptap-content bg-transparent p-0 leading-7',
+    'vben-tiptap-content',
+    'bg-transparent p-0 leading-7 text-foreground',
     props.class,
   ),
 );

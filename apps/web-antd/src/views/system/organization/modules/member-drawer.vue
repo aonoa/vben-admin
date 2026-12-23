@@ -167,7 +167,7 @@ const [MemberGrid, memberGridApi] = useVbenVxeGrid({
   gridOptions: memberGridOptions,
 });
 
-const [Drawer, drawerApi] = useVbenDrawer({
+const [Drawer, drawerApi] = useVbenDrawer<OrganizationItem>({
   appendToMain: true,
   class: 'w-full max-w-[1280px]',
   footer: false,
@@ -178,7 +178,10 @@ const [Drawer, drawerApi] = useVbenDrawer({
     if (!isOpen) {
       return;
     }
-    const row = drawerApi.getData<OrganizationItem>();
+    const row = drawerApi.getData();
+    if (!row) {
+      return;
+    }
     currentOrganization.value = row;
     drawerApi.setState({
       title: `组织成员 - ${row.name ?? ''}`,

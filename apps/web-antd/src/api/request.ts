@@ -4,6 +4,7 @@
 import type { RequestClientOptions } from '@vben/request';
 
 import { useAppConfig } from '@vben/hooks';
+import { i18n } from '@vben/locales';
 import { preferences } from '@vben/preferences';
 import {
   authenticateResponseInterceptor,
@@ -15,8 +16,7 @@ import { useAccessStore } from '@vben/stores';
 
 import { message } from 'ant-design-vue';
 
-import { useAuthStore } from '#/store';
-import { useOrganizationStore } from '#/store';
+import { useAuthStore, useOrganizationStore } from '#/store';
 
 import { refreshTokenApi } from './core';
 
@@ -68,7 +68,8 @@ function createRequestClient(baseURL: string, options?: RequestClientOptions) {
       const accessStore = useAccessStore();
       const organizationStore = useOrganizationStore();
       config.headers.Authorization = formatToken(accessStore.accessToken);
-      config.headers['Accept-Language'] = preferences.app.locale;
+      config.headers['Accept-Language'] =
+        i18n.global.locale.value || preferences.app.locale;
       const hasValidatedCurrentOrganization =
         !!organizationStore.currentOrganizationId &&
         organizationStore.organizations.some(

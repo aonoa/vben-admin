@@ -46,7 +46,7 @@ const resourceTreeData = computed<DataNode[]>(
     })) as DataNode[],
 );
 
-const [Drawer, drawerApi] = useVbenDrawer({
+const [Drawer, drawerApi] = useVbenDrawer<OrganizationItem>({
   appendToMain: true,
   class: 'w-full max-w-[1040px]',
   async onConfirm() {
@@ -56,7 +56,10 @@ const [Drawer, drawerApi] = useVbenDrawer({
     if (!isOpen) {
       return;
     }
-    const row = drawerApi.getData<OrganizationItem>();
+    const row = drawerApi.getData();
+    if (!row) {
+      return;
+    }
     currentOrganization.value = row;
     drawerApi.setState({
       title: `权限范围 - ${row.name ?? ''}`,

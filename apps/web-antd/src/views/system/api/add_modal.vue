@@ -33,7 +33,7 @@ function isPlainEmptyObject(obj: unknown): obj is Record<string, never> {
   );
 }
 
-const [Modal, modalApi] = useVbenModal({
+const [Modal, modalApi] = useVbenModal<ApiListItem>({
   fullscreenButton: false,
   destroyOnClose: true,
   onCancel() {
@@ -58,8 +58,8 @@ const [Modal, modalApi] = useVbenModal({
   onOpenChange(isOpen: boolean) {
     if (isOpen) {
       formApi.resetForm();
-      const data = modalApi.getData<ApiListItem>();
-      if (isPlainEmptyObject(data)) {
+      const data = modalApi.getData();
+      if (!data || isPlainEmptyObject(data)) {
         id.value = undefined;
         modalApi.setState({ title: '添加API' });
       } else {

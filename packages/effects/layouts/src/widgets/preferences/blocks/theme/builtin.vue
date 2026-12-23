@@ -19,7 +19,9 @@ const props = defineProps<{ isDark: boolean }>();
 
 const colorInput = ref();
 const modelValue = defineModel<BuiltinThemeType>({ default: 'default' });
-const themeColorPrimary = defineModel<string>('themeColorPrimary');
+const themeColorPrimary = defineModel<string | undefined>('themeColorPrimary', {
+  default: undefined,
+});
 
 const updateThemeColorPrimary = useThrottleFn(
   (value: string) => {
@@ -103,7 +105,7 @@ function selectColor() {
 
 watch(
   () => [modelValue.value, props.isDark] as [BuiltinThemeType, boolean],
-  ([themeType, isDark], [_, isDarkPrev]) => {
+  ([themeType, isDark]) => {
     const theme = builtinThemePresets.value.find(
       (item) => item.type === themeType,
     );
@@ -112,9 +114,7 @@ watch(
         ? theme.darkPrimaryColor || theme.primaryColor
         : theme.primaryColor;
 
-      if (!(theme.type === 'custom' && isDark !== isDarkPrev)) {
-        themeColorPrimary.value = primaryColor || theme.color;
-      }
+      themeColorPrimary.value = primaryColor || theme.color;
     }
   },
 );

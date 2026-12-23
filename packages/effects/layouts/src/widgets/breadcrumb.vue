@@ -10,6 +10,9 @@ import { $t } from '@vben/locales';
 
 import { VbenBreadcrumbView } from '@vben-core/shadcn-ui';
 
+import { buildBreadcrumbItems } from './breadcrumb-items';
+import { resolveBreadcrumbMatches } from './breadcrumb-routes';
+
 interface Props {
   hideWhenOnlyOne?: boolean;
   showHome?: boolean;
@@ -27,36 +30,15 @@ const route = useRoute();
 const router = useRouter();
 
 const breadcrumbs = computed((): IBreadcrumb[] => {
-  const matched = route.matched;
+  const matched = resolveBreadcrumbMatches(route, (path) =>
+    router.resolve(path),
+  );
 
-  const resultBreadcrumb: IBreadcrumb[] = [];
-
-  for (const match of matched) {
-    const { meta, path } = match;
-    const { hideChildrenInMenu, hideInBreadcrumb, icon, name, title } =
-      meta || {};
-    if (hideInBreadcrumb || hideChildrenInMenu || !path) {
-      continue;
-    }
-
-    resultBreadcrumb.push({
-      icon,
-      path: path || route.path,
-      title: title ? $t((title || name) as string) : '',
-    });
-  }
-  if (props.showHome) {
-    resultBreadcrumb.unshift({
-      icon: 'mdi:home-outline',
-      isHome: true,
-      path: '/',
-    });
-  }
-  if (props.hideWhenOnlyOne && resultBreadcrumb.length === 1) {
-    return [];
-  }
-
-  return resultBreadcrumb;
+  return buildBreadcrumbItems(matched, {
+    hideWhenOnlyOne: props.hideWhenOnlyOne,
+    showHome: props.showHome,
+    translate: (key) => $t(key),
+  });
 });
 
 function handleSelect(path: string) {

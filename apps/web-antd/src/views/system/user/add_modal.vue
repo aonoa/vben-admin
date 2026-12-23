@@ -133,7 +133,7 @@ async function resolveCurrentAndDefaultOrganizationIds() {
   };
 }
 
-const [Modal, modalApi] = useVbenModal({
+const [Modal, modalApi] = useVbenModal<UserListItem>({
   fullscreenButton: false,
   destroyOnClose: true,
   onCancel() {
@@ -145,9 +145,15 @@ const [Modal, modalApi] = useVbenModal({
       modalApi.lock();
       const data = (await formApi.getValues()) as UserFormValues;
       const { deptId, role, roleIds, roleNames, ...userData } = data;
-      const selectedRoleIds =
-        roleIds ??
-        (Array.isArray(role) ? role : role === undefined ? [] : [role]);
+      let fallbackRoleIds: Array<number | string>;
+      if (Array.isArray(role)) {
+        fallbackRoleIds = role;
+      } else if (role === undefined) {
+        fallbackRoleIds = [];
+      } else {
+        fallbackRoleIds = [role];
+      }
+      const selectedRoleIds = roleIds ?? fallbackRoleIds;
       void roleNames;
       try {
         const savedUser = id.value
@@ -200,8 +206,8 @@ const [Modal, modalApi] = useVbenModal({
   onOpenChange(isOpen: boolean) {
     if (isOpen) {
       formApi.resetForm();
-      const data = modalApi.getData<UserListItem>();
-      if (isPlainEmptyObject(data)) {
+      const data = modalApi.getData();
+      if (!data || isPlainEmptyObject(data)) {
         modalApi.setState({ title: '添加用户' });
         id.value = undefined;
         formApi.setFieldValue('deptId', undefined);

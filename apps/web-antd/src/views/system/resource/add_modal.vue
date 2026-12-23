@@ -43,7 +43,9 @@ function toResourcePayload(
   };
 }
 
-const [Modal, modalApi] = useVbenModal({
+const [Modal, modalApi] = useVbenModal<
+  Record<string, never> | ResourceListItem
+>({
   fullscreenButton: false,
   destroyOnClose: true,
   onCancel() {
@@ -65,7 +67,7 @@ const [Modal, modalApi] = useVbenModal({
   },
   onOpenChange(isOpen: boolean) {
     if (isOpen) {
-      const data = modalApi.getData<Record<string, never> | ResourceListItem>();
+      const data = modalApi.getData();
       if (!data || isPlainEmptyObject(data)) {
         id.value = undefined;
         modalApi.setState({ title: '添加资源' });
