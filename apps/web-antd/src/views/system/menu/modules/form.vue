@@ -191,7 +191,11 @@ const schema: VbenFormSchema[] = [
         $t('ui.formRules.startWith', [$t('system.menu.path'), '/']),
       )
       .refine(async (value: string) => {
-        return await isMenuPathExists(value);
+        const values = await formApi.getValues();
+        if (value === values.path) {
+          return true;
+        }
+        return await isMenuPathExists(value, formData.value?.id);
       }, $t('system.menu.activePathMustExist'))
       .optional(),
   },
