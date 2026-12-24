@@ -6,6 +6,7 @@ export { CancelablePromise, CancelError } from './core/CancelablePromise';
 export { OpenAPI } from './core/OpenAPI';
 export type { OpenAPIConfig } from './core/OpenAPI';
 
+export type { api_admin_service_v1_AddOrganizationMemberRequest } from './models/api_admin_service_v1_AddOrganizationMemberRequest';
 export type { api_admin_service_v1_ApiListItem } from './models/api_admin_service_v1_ApiListItem';
 export type { api_admin_service_v1_CurrentOrganizationReply } from './models/api_admin_service_v1_CurrentOrganizationReply';
 export type { api_admin_service_v1_CurrentUserMenuItem } from './models/api_admin_service_v1_CurrentUserMenuItem';

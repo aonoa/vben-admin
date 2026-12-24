@@ -7,11 +7,11 @@ import { useVbenModal } from '@vben/common-ui';
 
 import { useVbenForm } from '#/adapter/form';
 import {
+  addOrganizationMember,
   AddUser,
   getOrganizationList,
   getOrganizationMembers,
   getRoleList,
-  saveOrganizationMembers,
   UpdateUser,
 } from '#/api';
 import {
@@ -26,7 +26,6 @@ import {
 import { useOrganizationStore } from '#/store';
 
 import {
-  appendUserId,
   getNewUserOrganizationIds,
   mergeRoleIds,
   normalizeDeptId,
@@ -96,25 +95,18 @@ async function resolveDefaultOrganizationDefaultRoleId(
   return reply.items.find((item) => item.value === 'default')?.id;
 }
 
-async function addUserToOrganization(organizationId: string, userId: string) {
-  const members = await getOrganizationMembers(organizationId);
-  await saveOrganizationMembers(
-    organizationId,
-    appendUserId(
-      members.items.map((item) => item.userId),
-      userId,
-    ),
-  );
-}
-
-async function addUserToRequiredOrganizations(userId: string) {
+async function addUserToRequiredOrganizations(userId: string, deptId?: string) {
   const currentOrganizationId = await ensureCurrentOrganizationId();
   const defaultOrganizationId = await resolveDefaultOrganizationId();
   for (const organizationId of getNewUserOrganizationIds({
     currentOrganizationId,
     defaultOrganizationId,
   })) {
-    await addUserToOrganization(organizationId, userId);
+    if (organizationId === defaultOrganizationId) {
+      await getOrganizationMembers(organizationId);
+      continue;
+    }
+    await addOrganizationMember(organizationId, userId, deptId);
   }
 }
 
@@ -155,10 +147,17 @@ const [Modal, modalApi] = useVbenModal<UserListItem>({
       }
       const selectedRoleIds = roleIds ?? fallbackRoleIds;
       void roleNames;
+      const departmentId = normalizeDeptId(deptId);
       try {
         const savedUser = id.value
-          ? await UpdateUser(id.value, userData as Omit<UserListItem, 'id'>)
-          : await AddUser(userData as Omit<UserListItem, 'id'>);
+          ? await UpdateUser(id.value, {
+              ...userData,
+              dept: departmentId,
+            } as Omit<UserListItem, 'id'>)
+          : await AddUser({
+              ...userData,
+              dept: departmentId,
+            } as Omit<UserListItem, 'id'>);
         const userId = id.value || savedUser?.id;
         if (userId) {
           const { currentOrganizationId, defaultOrganizationId } =
@@ -168,7 +167,7 @@ const [Modal, modalApi] = useVbenModal<UserListItem>({
               ? await getRequiredDefaultRoleIds()
               : [];
           if (!id.value) {
-            await addUserToRequiredOrganizations(userId);
+            await addUserToRequiredOrganizations(userId, departmentId);
           }
           if (
             !id.value &&

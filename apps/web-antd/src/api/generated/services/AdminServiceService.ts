@@ -1,6 +1,7 @@
 /* generated using openapi-typescript-codegen -- do not edit */
 /* istanbul ignore file */
 /* tslint:disable */
+import type { api_admin_service_v1_AddOrganizationMemberRequest } from '../models/api_admin_service_v1_AddOrganizationMemberRequest';
 import type { api_admin_service_v1_ApiListItem } from '../models/api_admin_service_v1_ApiListItem';
 import type { api_admin_service_v1_CurrentOrganizationReply } from '../models/api_admin_service_v1_CurrentOrganizationReply';
 import type { api_admin_service_v1_DeptListItem } from '../models/api_admin_service_v1_DeptListItem';
@@ -23,6 +24,7 @@ import type { api_admin_service_v1_IsMenuPathExistsReply } from '../models/api_a
 import type { api_admin_service_v1_ListUnregisteredWalkRoutesReply } from '../models/api_admin_service_v1_ListUnregisteredWalkRoutesReply';
 import type { api_admin_service_v1_ListUserRoleBindingsReply } from '../models/api_admin_service_v1_ListUserRoleBindingsReply';
 import type { api_admin_service_v1_OrganizationItem } from '../models/api_admin_service_v1_OrganizationItem';
+import type { api_admin_service_v1_OrganizationMemberItem } from '../models/api_admin_service_v1_OrganizationMemberItem';
 import type { api_admin_service_v1_OrganizationPermissionCatalogReply } from '../models/api_admin_service_v1_OrganizationPermissionCatalogReply';
 import type { api_admin_service_v1_OrganizationPermissionScopeReply } from '../models/api_admin_service_v1_OrganizationPermissionScopeReply';
 import type { api_admin_service_v1_ResourceListItem } from '../models/api_admin_service_v1_ResourceListItem';
@@ -533,6 +535,30 @@ export class AdminServiceService {
       url: '/admin-api/v1/organizations/{organizationId}/members',
       path: {
         organizationId: organizationId,
+      },
+      body: requestBody,
+      mediaType: 'application/json',
+    });
+  }
+  /**
+   * @returns api_admin_service_v1_OrganizationMemberItem OK
+   * @throws ApiError
+   */
+  public static adminServiceAddOrganizationMember({
+    organizationId,
+    userId,
+    requestBody,
+  }: {
+    organizationId: string;
+    userId: string;
+    requestBody: api_admin_service_v1_AddOrganizationMemberRequest;
+  }): CancelablePromise<api_admin_service_v1_OrganizationMemberItem> {
+    return __request(OpenAPI, {
+      method: 'POST',
+      url: '/admin-api/v1/organizations/{organizationId}/members/{userId}',
+      path: {
+        organizationId: organizationId,
+        userId: userId,
       },
       body: requestBody,
       mediaType: 'application/json',

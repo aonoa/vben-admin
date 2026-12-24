@@ -6,7 +6,7 @@
 
 | 页面目录 | 主要文件 | 对应 API 模块 | 后端服务 | 备注 |
 | --- | --- | --- | --- | --- |
-| `views/system/user/**` | `index.vue`、`add_modal.vue` | `src/api/core/user.ts`、`src/api/system/organization.ts`、`src/api/system/user-role-binding.ts`、`src/api/system/user-dept-binding.ts`、`src/api/system/dept.ts` | user + admin | 用户资料增删改归 user；列表可见性、默认组织/当前组织成员关系、角色绑定和部门绑定归 admin |
+| `views/system/user/**` | `index.vue`、`add_modal.vue` | `src/api/core/user.ts`、`src/api/system/organization.ts`、`src/api/system/user-role-binding.ts`、`src/api/system/user-dept-binding.ts`、`src/api/system/dept.ts` | user + admin | 用户资料增删改由 user 按 admin 范围快照执行；组织成员关系、角色绑定和部门绑定由 admin 管理；新增组织成员与部门绑定由 admin 原子写入 |
 | `views/system/role/**` | `list.vue`、`modules/form.vue` | `src/api/system/role.ts`、`src/api/system/menu.ts`、`src/store/organization.ts` | admin | 角色管理依赖菜单树，并按当前组织筛选和维护 |
 | `views/system/menu/**` | `list.vue`、`modules/form.vue` | `src/api/system/menu.ts` | admin | 菜单 CRUD、名称/路径校验 |
 | `views/system/organization/**` | `index.vue`、`modules/form.vue` | `src/api/system/organization.ts` | admin | 组织 CRUD、组织成员维护 |

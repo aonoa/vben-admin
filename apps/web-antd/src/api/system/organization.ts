@@ -55,7 +55,7 @@ type OrganizationListLikeReply = {
 
 export function normalizeListReply<T>(
   reply: OrganizationListLikeReply | undefined,
-) {
+): OrganizationListReply<T> {
   const record = reply as Record<string, unknown> | undefined;
   return {
     canManageOrganizations:
@@ -155,9 +155,7 @@ export async function getMyOrganizations(): Promise<{
       (typeof record?.current_organization_id === 'string'
         ? record.current_organization_id
         : ''),
-    items: ((reply?.items ?? []) as MyOrganizationItem[]).map((item) =>
-      normalizeKeys(item),
-    ),
+    items: (reply?.items ?? []).map((item) => normalizeKeys(item)),
   };
 }
 
@@ -195,6 +193,17 @@ export async function saveOrganizationMembers(
       },
     );
   return normalizeListReply<OrganizationMemberItem>(reply);
+}
+
+export async function addOrganizationMember(
+  organizationId: string,
+  userId: string,
+  deptId?: string,
+) {
+  return requestClient.post<OrganizationMemberItem>(
+    `/admin-api/v1/organizations/${organizationId}/members/${userId}`,
+    { deptId, organizationId, userId },
+  );
 }
 
 export async function getOrganizationPermissionScope(
