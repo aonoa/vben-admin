@@ -88,12 +88,12 @@ export function useFormSchema(organizationId?: () => string): VbenFormSchema[] {
         valueField: 'id',
       }),
       dependencies: {
-        show: (values) => values.data_scope === 'custom_depts',
+        if: (values) => values.data_scope === 'custom_depts',
         triggerFields: ['data_scope'],
       },
       fieldName: 'data_scope_dept_ids',
       label: '指定部门',
-      rules: 'selectRequired',
+      rules: 'required',
     },
     {
       component: 'Textarea',

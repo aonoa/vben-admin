@@ -35,7 +35,7 @@ export async function loginApi(data: AuthApi.LoginParams) {
 export async function refreshTokenApi() {
   return requestClient.post<AuthApi.RefreshTokenResult>(
     '/auth-api/v1/refresh',
-    undefined,
+    {},
     {
       withCredentials: true,
       headers: {
@@ -49,9 +49,13 @@ export async function refreshTokenApi() {
  * 退出登录
  */
 export async function logoutApi() {
-  return requestClient.post('/auth-api/v1/logout', undefined, {
-    withCredentials: true,
-  });
+  return requestClient.post(
+    '/auth-api/v1/logout',
+    {},
+    {
+      withCredentials: true,
+    },
+  );
 }
 
 /**

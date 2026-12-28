@@ -5,31 +5,18 @@ import { ref } from 'vue';
 
 import { useVbenModal } from '@vben/common-ui';
 
+import { message } from 'ant-design-vue';
+
 import { useVbenForm } from '#/adapter/form';
-import {
-  addOrganizationMember,
-  AddUser,
-  getOrganizationList,
-  getOrganizationMembers,
-  getRoleList,
-  UpdateUser,
-} from '#/api';
-import {
-  getUserDeptBinding,
-  upsertUserDeptBinding,
-} from '#/api/system/user-dept-binding';
+import { getUserDeptBinding } from '#/api/system/user-dept-binding';
 import {
   getBindingRoleIds,
   getUserRoleBinding,
-  upsertUserRoleBinding,
 } from '#/api/system/user-role-binding';
 import { useOrganizationStore } from '#/store';
 
-import {
-  getNewUserOrganizationIds,
-  mergeRoleIds,
-  normalizeDeptId,
-} from './helpers';
+import { normalizeDeptId } from './helpers';
+import { saveUserWithBindings } from './save-user';
 import { createUserFormSchemas } from './schemas';
 
 defineOptions({
@@ -60,69 +47,11 @@ function isPlainEmptyObject(obj: unknown): obj is Record<string, never> {
   );
 }
 
-async function ensureCurrentOrganizationId() {
-  if (!organizationStore.currentOrganizationId) {
+async function ensureCurrentOrganization() {
+  if (!organizationStore.currentOrganization) {
     await organizationStore.loadMyOrganizations();
   }
-  return organizationStore.currentOrganizationId;
-}
-
-async function resolveDefaultOrganizationId() {
-  const defaultOrganizationId = organizationStore.organizations.find(
-    (item) => item.code === 'default',
-  )?.id;
-  if (defaultOrganizationId) {
-    return defaultOrganizationId;
-  }
-  const reply = await getOrganizationList({
-    code: 'default',
-    currentPage: 1,
-    pageSize: 1,
-  });
-  return reply.items.find((item) => item.code === 'default')?.id ?? '';
-}
-
-async function resolveDefaultOrganizationDefaultRoleId(
-  defaultOrganizationId: string,
-) {
-  if (!defaultOrganizationId) {
-    return undefined;
-  }
-  const reply = await getRoleList({
-    organizationId: defaultOrganizationId,
-    pageSize: 1000,
-  });
-  return reply.items.find((item) => item.value === 'default')?.id;
-}
-
-async function addUserToRequiredOrganizations(userId: string, deptId?: string) {
-  const currentOrganizationId = await ensureCurrentOrganizationId();
-  const defaultOrganizationId = await resolveDefaultOrganizationId();
-  for (const organizationId of getNewUserOrganizationIds({
-    currentOrganizationId,
-    defaultOrganizationId,
-  })) {
-    if (organizationId === defaultOrganizationId) {
-      await getOrganizationMembers(organizationId);
-      continue;
-    }
-    await addOrganizationMember(organizationId, userId, deptId);
-  }
-}
-
-async function getRequiredDefaultRoleIds() {
-  const defaultOrganizationId = await resolveDefaultOrganizationId();
-  const defaultRoleId = await resolveDefaultOrganizationDefaultRoleId(
-    defaultOrganizationId,
-  );
-  return defaultRoleId === undefined ? [] : [defaultRoleId];
-}
-
-async function resolveCurrentAndDefaultOrganizationIds() {
-  return {
-    currentOrganizationId: await ensureCurrentOrganizationId(),
-    defaultOrganizationId: await resolveDefaultOrganizationId(),
-  };
+  return organizationStore.currentOrganization;
 }
 
 const [Modal, modalApi] = useVbenModal<UserListItem>({
@@ -149,52 +78,18 @@ const [Modal, modalApi] = useVbenModal<UserListItem>({
       void roleNames;
       const departmentId = normalizeDeptId(deptId);
       try {
-        const savedUser = id.value
-          ? await UpdateUser(id.value, {
-              ...userData,
-              dept: departmentId,
-            } as Omit<UserListItem, 'id'>)
-          : await AddUser({
-              ...userData,
-              dept: departmentId,
-            } as Omit<UserListItem, 'id'>);
-        const userId = id.value || savedUser?.id;
-        if (userId) {
-          const { currentOrganizationId, defaultOrganizationId } =
-            await resolveCurrentAndDefaultOrganizationIds();
-          const requiredDefaultRoleIds =
-            currentOrganizationId === defaultOrganizationId || !id.value
-              ? await getRequiredDefaultRoleIds()
-              : [];
-          if (!id.value) {
-            await addUserToRequiredOrganizations(userId, departmentId);
-          }
-          if (
-            !id.value &&
-            defaultOrganizationId &&
-            currentOrganizationId !== defaultOrganizationId
-          ) {
-            await upsertUserRoleBinding(
-              userId,
-              defaultOrganizationId,
-              requiredDefaultRoleIds,
-            );
-          }
-          if (currentOrganizationId) {
-            await upsertUserRoleBinding(
-              userId,
-              currentOrganizationId,
-              currentOrganizationId === defaultOrganizationId
-                ? mergeRoleIds(selectedRoleIds, requiredDefaultRoleIds)
-                : selectedRoleIds,
-            );
-            await upsertUserDeptBinding(
-              userId,
-              currentOrganizationId,
-              normalizeDeptId(deptId),
-            );
-          }
+        const organization = await ensureCurrentOrganization();
+        if (!organization?.id) {
+          message.error('请先选择当前组织');
+          return;
         }
+        await saveUserWithBindings({
+          data: { ...userData, dept: departmentId },
+          isDefaultOrganization: organization.code === 'default',
+          organizationId: organization.id,
+          roleIds: selectedRoleIds,
+          userId: id.value,
+        });
         modalApi.close();
         emit('success');
       } finally {
@@ -216,27 +111,26 @@ const [Modal, modalApi] = useVbenModal<UserListItem>({
         formApi.setValues(data, false);
         id.value = data.id;
         if (data.id) {
-          void resolveCurrentAndDefaultOrganizationIds().then(
-            ({ currentOrganizationId }) => {
-              if (!currentOrganizationId) {
-                return;
-              }
-              void getUserRoleBinding(data.id, currentOrganizationId).then(
-                (binding) => {
-                  const roleIds =
-                    data.roleIds && data.roleIds.length > 0
-                      ? data.roleIds
-                      : getBindingRoleIds(binding);
-                  formApi.setFieldValue('roleIds', roleIds);
-                },
-              );
-              void getUserDeptBinding(data.id, currentOrganizationId).then(
-                (binding) => {
-                  formApi.setFieldValue('deptId', binding?.deptId);
-                },
-              );
-            },
-          );
+          void ensureCurrentOrganization().then((organization) => {
+            const currentOrganizationId = organization?.id;
+            if (!currentOrganizationId) {
+              return;
+            }
+            void getUserRoleBinding(data.id, currentOrganizationId).then(
+              (binding) => {
+                const roleIds =
+                  data.roleIds && data.roleIds.length > 0
+                    ? data.roleIds
+                    : getBindingRoleIds(binding);
+                formApi.setFieldValue('roleIds', roleIds);
+              },
+            );
+            void getUserDeptBinding(data.id, currentOrganizationId).then(
+              (binding) => {
+                formApi.setFieldValue('deptId', binding?.deptId);
+              },
+            );
+          });
         }
       }
     }

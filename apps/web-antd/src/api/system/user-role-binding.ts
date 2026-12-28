@@ -18,6 +18,7 @@ function normalizeRoleIds(
 ) {
   const values = Array.isArray(roleIds) ? roleIds : [roleIds];
   const ids = values
+    .filter((item) => String(item ?? '').trim() !== '')
     .map(Number)
     .filter((item) => Number.isFinite(item) && item >= 0);
   return [...new Set(ids)];
@@ -26,31 +27,25 @@ function normalizeRoleIds(
 function normalizeBinding(
   binding: RawUserRoleBindingItem,
 ): UserRoleBindingItem {
-  const roleIds = normalizeRoleIds(binding.roleIds ?? binding.role_ids);
   const roleId = binding.roleId ?? binding.role_id;
   return {
     ...binding,
     createTime: binding.createTime ?? binding.create_time,
     organizationId: binding.organizationId ?? binding.organization_id,
     roleId: roleId === undefined ? undefined : String(roleId),
-    roleIds: roleIds.map(String),
+    roleIds: getBindingRoleIds(binding).map(String),
     updateTime: binding.updateTime ?? binding.update_time,
     userId: binding.userId ?? binding.user_id,
   };
 }
 
-export function getBindingRoleIds(binding?: UserRoleBindingItem) {
-  if (!binding) {
-    return [];
-  }
-  const normalizedBinding = normalizeBinding(binding as RawUserRoleBindingItem);
-  const ids =
-    normalizedBinding.roleIds && normalizedBinding.roleIds.length > 0
-      ? normalizedBinding.roleIds
-      : normalizedBinding.roleId === undefined
-        ? []
-        : [normalizedBinding.roleId];
-  return normalizeRoleIds(ids);
+export function getBindingRoleIds(binding?: RawUserRoleBindingItem) {
+  return normalizeRoleIds(
+    binding?.roleIds ??
+      binding?.role_ids ??
+      binding?.roleId ??
+      binding?.role_id,
+  );
 }
 
 export async function listUserRoleBindings() {

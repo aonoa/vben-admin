@@ -6,11 +6,6 @@ export interface UserListPage {
   pageSize: number;
 }
 
-export interface NewUserOrganizationContext {
-  currentOrganizationId?: string;
-  defaultOrganizationId?: string;
-}
-
 export function appendUserId(
   userIds: Array<string | undefined>,
   userId: string,
@@ -38,25 +33,10 @@ export function mergeRoleIds(
     selected = [selectedRoleIds];
   }
   return [...selected, ...requiredRoleIds]
+    .filter((item) => String(item ?? '').trim() !== '')
     .map(Number)
     .filter((item) => Number.isFinite(item) && item >= 0)
     .filter((item, index, items) => items.indexOf(item) === index);
-}
-
-export function getNewUserOrganizationIds({
-  currentOrganizationId,
-  defaultOrganizationId,
-}: NewUserOrganizationContext) {
-  const ids: string[] = [];
-  const defaultId = defaultOrganizationId?.trim();
-  const currentId = currentOrganizationId?.trim();
-  if (defaultId) {
-    ids.push(defaultId);
-  }
-  if (currentId && currentId !== defaultId) {
-    ids.push(currentId);
-  }
-  return ids;
 }
 
 export function organizationMemberToUserListItem(
@@ -74,17 +54,17 @@ export function organizationMemberToUserListItem(
     email: member.email ?? '',
     nickname: member.nickname ?? '',
     remark: '',
-    status: Number(member.userStatus ?? 0),
+    status: member.userStatus ?? 0,
     username: member.username ?? '',
   };
 }
 
 export function matchesQueryValue(value: string | undefined, keyword: unknown) {
-  const text = String(keyword ?? '').trim();
-  if (!text) {
-    return true;
+  if (typeof keyword !== 'string' && typeof keyword !== 'number') {
+    return keyword === null || keyword === undefined;
   }
-  return String(value ?? '') === text;
+  const text = String(keyword).trim();
+  return !text || value === text;
 }
 
 export function matchesUserStatus(status: number, filter: unknown) {
@@ -115,13 +95,13 @@ export function filterUsersByQuery(
 }
 
 export function paginateUsers(items: UserListItem[], page: UserListPage) {
-  const pageSize = page.pageSize || items.length || 1;
+  const pageSize = page.pageSize || Math.max(items.length, 1);
   const currentPage = page.currentPage || 1;
   const start = (currentPage - 1) * pageSize;
   return items.slice(start, start + pageSize);
 }
 
-export function normalizeDeptId(value: unknown) {
+export function normalizeDeptId(value?: null | number | string) {
   const text = String(value ?? '').trim();
   return text || undefined;
 }

@@ -3,7 +3,6 @@ import { describe, expect, it } from 'vitest';
 import {
   appendUserId,
   filterUsersByQuery,
-  getNewUserOrganizationIds,
   mergeRoleIds,
   organizationMemberToUserListItem,
   paginateUsers,
@@ -82,22 +81,6 @@ describe('system user organization helpers', () => {
     ]);
   });
 
-  it('always includes the default organization for newly created users', () => {
-    expect(
-      getNewUserOrganizationIds({
-        currentOrganizationId: 'org-current',
-        defaultOrganizationId: 'org-default',
-      }),
-    ).toEqual(['org-default', 'org-current']);
-
-    expect(
-      getNewUserOrganizationIds({
-        currentOrganizationId: 'org-default',
-        defaultOrganizationId: 'org-default',
-      }),
-    ).toEqual(['org-default']);
-  });
-
   it('adds a user id to an existing membership set', () => {
     expect(appendUserId(['user-1', undefined, ' user-2 '], 'user-3')).toEqual([
       'user-1',
@@ -110,5 +93,6 @@ describe('system user organization helpers', () => {
   it('merges selected roles with required default roles', () => {
     expect(mergeRoleIds([2, '3'], ['0', undefined, 2])).toEqual([2, 3, 0]);
     expect(mergeRoleIds(undefined, ['0'])).toEqual([0]);
+    expect(mergeRoleIds(['', ' '], [undefined])).toEqual([]);
   });
 });
