@@ -14,6 +14,9 @@
 | `views/system/resource/**` | `index.vue`、`add_modal.vue` | `src/api/system/resource.ts` | admin | 资源管理 |
 | `views/system/api/**` | `index.vue`、`add_modal.vue`、`sync_routes_modal.vue` | `src/api/system/api.ts` | admin | API 目录、walk-routes；同步路由弹窗对未登记路由批量补资源组并调用 `AddApi` |
 | `views/system/platform/service/**` | `index.vue`、`add_modal.vue` | `src/api/system/platform.ts` | admin | 服务注册 |
+| `views/system/platform/module/**` | `index.vue`、`deployment.vue` | `src/api/system/module-catalog.ts`、`src/api/system/module-deployment.ts` | admin | 候选模块、实例健康、签名发布与回滚、安装与卸载预检、托管节点及任务重试 |
+| `views/_core/module/` | `page.vue`、`src/module-host/` | `src/api/core/menu.ts`、生成客户端 `adminServiceInvokeModule` | admin → 已批准业务服务 | 当前组织的动态页面、SDK 操作与卸载 |
+| `views/system/module-authorization/**` | `index.vue`、`editor.vue` | `src/api/system/module-authorization.ts` | admin | 模块开通、角色与数据范围、成员、委派和变更预览 |
 | `views/system/platform/projection-source/**` | `index.vue`、`add_modal.vue` | `src/api/system/platform.ts` | admin | 投影源状态治理 |
 | `views/log/**` | `system.vue`、`log_info.vue` | `src/api/system/log.ts` | admin | 系统日志 |
 | `views/_core/messages/inbox.vue` | `inbox.vue` | `src/api/system/site-message.ts`、`src/store/organization.ts` | common | 站内信收件箱、已读/未读切换；按当前组织请求头过滤 |

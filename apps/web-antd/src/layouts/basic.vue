@@ -20,7 +20,7 @@ import {
   UserDropdown,
 } from '@vben/layouts';
 import { preferences, usePreferences } from '@vben/preferences';
-import { useAccessStore, useUserStore } from '@vben/stores';
+import { useAccessStore, useTabbarStore, useUserStore } from '@vben/stores';
 import { openWindow } from '@vben/utils';
 
 import { Select } from 'ant-design-vue';
@@ -46,6 +46,8 @@ const userStore = useUserStore();
 const authStore = useAuthStore();
 const organizationStore = useOrganizationStore();
 const accessStore = useAccessStore();
+const tabs = useTabbarStore();
+const switching = ref(false);
 const { destroyWatermark, updateWatermark } = useWatermark();
 const { refresh } = useRefresh();
 const { isDark } = usePreferences();
@@ -134,9 +136,24 @@ async function handleOrganizationChange(value: unknown) {
   if (typeof value !== 'string' && typeof value !== 'number') {
     return;
   }
-  await organizationStore.switchOrganization(String(value));
-  await rebuildAccessRoutes();
-  await refresh();
+  if (
+    switching.value ||
+    String(value) === organizationStore.currentOrganizationId
+  )
+    return;
+  switching.value = true;
+  try {
+    const remote = router.currentRoute.value.path.startsWith('/modules/');
+    tabs.tabs = tabs.tabs.filter((tab) => !tab.path.startsWith('/modules/'));
+    await organizationStore.switchOrganization(String(value));
+    await tabs.updateCacheTabs();
+    await rebuildAccessRoutes();
+    await (remote
+      ? router.replace(preferences.app.defaultHomePath)
+      : refresh());
+  } finally {
+    switching.value = false;
+  }
 }
 
 function getNoticeAvatar() {
@@ -370,7 +387,7 @@ onBeforeUnmount(() => {
         <Select
           class="w-36"
           :bordered="false"
-          :loading="organizationStore.loading"
+          :loading="organizationStore.loading || switching"
           :options="organizationOptions"
           :value="organizationStore.currentOrganizationId || undefined"
           size="small"

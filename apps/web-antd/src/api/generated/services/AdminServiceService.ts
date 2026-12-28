@@ -23,6 +23,16 @@ import type { api_admin_service_v1_IsMenuNameExistsReply } from '../models/api_a
 import type { api_admin_service_v1_IsMenuPathExistsReply } from '../models/api_admin_service_v1_IsMenuPathExistsReply';
 import type { api_admin_service_v1_ListUnregisteredWalkRoutesReply } from '../models/api_admin_service_v1_ListUnregisteredWalkRoutesReply';
 import type { api_admin_service_v1_ListUserRoleBindingsReply } from '../models/api_admin_service_v1_ListUserRoleBindingsReply';
+import type { api_admin_service_v1_ManagedModulesReply } from '../models/api_admin_service_v1_ManagedModulesReply';
+import type { api_admin_service_v1_ModuleAuthorizationChange } from '../models/api_admin_service_v1_ModuleAuthorizationChange';
+import type { api_admin_service_v1_ModuleAuthorizationReply } from '../models/api_admin_service_v1_ModuleAuthorizationReply';
+import type { api_admin_service_v1_ModuleCatalogReply } from '../models/api_admin_service_v1_ModuleCatalogReply';
+import type { api_admin_service_v1_ModuleDeploymentReply } from '../models/api_admin_service_v1_ModuleDeploymentReply';
+import type { api_admin_service_v1_ModuleDeploymentRequest } from '../models/api_admin_service_v1_ModuleDeploymentRequest';
+import type { api_admin_service_v1_ModuleInvocation } from '../models/api_admin_service_v1_ModuleInvocation';
+import type { api_admin_service_v1_ModulePublicationReply } from '../models/api_admin_service_v1_ModulePublicationReply';
+import type { api_admin_service_v1_ModulePublicationRequest } from '../models/api_admin_service_v1_ModulePublicationRequest';
+import type { api_admin_service_v1_ModuleResult } from '../models/api_admin_service_v1_ModuleResult';
 import type { api_admin_service_v1_OrganizationItem } from '../models/api_admin_service_v1_OrganizationItem';
 import type { api_admin_service_v1_OrganizationMemberItem } from '../models/api_admin_service_v1_OrganizationMemberItem';
 import type { api_admin_service_v1_OrganizationPermissionCatalogReply } from '../models/api_admin_service_v1_OrganizationPermissionCatalogReply';
@@ -394,6 +404,61 @@ export class AdminServiceService {
     });
   }
   /**
+   * @returns api_admin_service_v1_ModuleResult OK
+   * @throws ApiError
+   */
+  public static adminServiceInvokeModule({
+    requestBody,
+  }: {
+    requestBody: api_admin_service_v1_ModuleInvocation;
+  }): CancelablePromise<api_admin_service_v1_ModuleResult> {
+    return __request(OpenAPI, {
+      method: 'POST',
+      url: '/admin-api/v1/module-actions',
+      body: requestBody,
+      mediaType: 'application/json',
+    });
+  }
+  /**
+   * @returns api_admin_service_v1_ModuleAuthorizationReply OK
+   * @throws ApiError
+   */
+  public static adminServiceGetModuleAuthorization({
+    organizationId,
+    moduleCode,
+    version,
+  }: {
+    organizationId?: string;
+    moduleCode?: string;
+    version?: string;
+  }): CancelablePromise<api_admin_service_v1_ModuleAuthorizationReply> {
+    return __request(OpenAPI, {
+      method: 'GET',
+      url: '/admin-api/v1/module-authorizations',
+      query: {
+        organizationId: organizationId,
+        moduleCode: moduleCode,
+        version: version,
+      },
+    });
+  }
+  /**
+   * @returns api_admin_service_v1_ModuleAuthorizationReply OK
+   * @throws ApiError
+   */
+  public static adminServiceChangeModuleAuthorization({
+    requestBody,
+  }: {
+    requestBody: api_admin_service_v1_ModuleAuthorizationChange;
+  }): CancelablePromise<api_admin_service_v1_ModuleAuthorizationReply> {
+    return __request(OpenAPI, {
+      method: 'PUT',
+      url: '/admin-api/v1/module-authorizations',
+      body: requestBody,
+      mediaType: 'application/json',
+    });
+  }
+  /**
    * @returns api_admin_service_v1_CurrentOrganizationReply OK
    * @throws ApiError
    */
@@ -407,6 +472,16 @@ export class AdminServiceService {
       url: '/admin-api/v1/my/current-organization',
       body: requestBody,
       mediaType: 'application/json',
+    });
+  }
+  /**
+   * @returns api_admin_service_v1_ManagedModulesReply OK
+   * @throws ApiError
+   */
+  public static adminServiceListManagedModules(): CancelablePromise<api_admin_service_v1_ManagedModulesReply> {
+    return __request(OpenAPI, {
+      method: 'GET',
+      url: '/admin-api/v1/my/managed-modules',
     });
   }
   /**
@@ -627,6 +702,58 @@ export class AdminServiceService {
     return __request(OpenAPI, {
       method: 'GET',
       url: '/admin-api/v1/permission-catalog/current',
+    });
+  }
+  /**
+   * @returns api_admin_service_v1_ModuleDeploymentReply OK
+   * @throws ApiError
+   */
+  public static adminServiceGetModuleDeployments(): CancelablePromise<api_admin_service_v1_ModuleDeploymentReply> {
+    return __request(OpenAPI, {
+      method: 'GET',
+      url: '/admin-api/v1/platform/module-deployments',
+    });
+  }
+  /**
+   * @returns api_admin_service_v1_ModuleDeploymentReply OK
+   * @throws ApiError
+   */
+  public static adminServiceManageModuleDeployment({
+    requestBody,
+  }: {
+    requestBody: api_admin_service_v1_ModuleDeploymentRequest;
+  }): CancelablePromise<api_admin_service_v1_ModuleDeploymentReply> {
+    return __request(OpenAPI, {
+      method: 'POST',
+      url: '/admin-api/v1/platform/module-deployments',
+      body: requestBody,
+      mediaType: 'application/json',
+    });
+  }
+  /**
+   * @returns api_admin_service_v1_ModulePublicationReply OK
+   * @throws ApiError
+   */
+  public static adminServicePublishModule({
+    requestBody,
+  }: {
+    requestBody: api_admin_service_v1_ModulePublicationRequest;
+  }): CancelablePromise<api_admin_service_v1_ModulePublicationReply> {
+    return __request(OpenAPI, {
+      method: 'POST',
+      url: '/admin-api/v1/platform/module-publications',
+      body: requestBody,
+      mediaType: 'application/json',
+    });
+  }
+  /**
+   * @returns api_admin_service_v1_ModuleCatalogReply OK
+   * @throws ApiError
+   */
+  public static adminServiceGetModuleCatalog(): CancelablePromise<api_admin_service_v1_ModuleCatalogReply> {
+    return __request(OpenAPI, {
+      method: 'GET',
+      url: '/admin-api/v1/platform/modules',
     });
   }
   /**

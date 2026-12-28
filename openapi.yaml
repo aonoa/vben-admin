@@ -383,6 +383,66 @@ paths:
         '200':
           description: OK
           content: {}
+  /admin-api/v1/module-actions:
+    post:
+      tags:
+        - AdminService
+      operationId: AdminService_InvokeModule
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/api.admin.service.v1.ModuleInvocation'
+        required: true
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/api.admin.service.v1.ModuleResult'
+  /admin-api/v1/module-authorizations:
+    get:
+      tags:
+        - AdminService
+      operationId: AdminService_GetModuleAuthorization
+      parameters:
+        - name: organizationId
+          in: query
+          schema:
+            type: string
+        - name: moduleCode
+          in: query
+          schema:
+            type: string
+        - name: version
+          in: query
+          schema:
+            type: string
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/api.admin.service.v1.ModuleAuthorizationReply'
+    put:
+      tags:
+        - AdminService
+      operationId: AdminService_ChangeModuleAuthorization
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/api.admin.service.v1.ModuleAuthorizationChange'
+        required: true
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/api.admin.service.v1.ModuleAuthorizationReply'
   /admin-api/v1/my/current-organization:
     put:
       tags:
@@ -401,6 +461,18 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/api.admin.service.v1.CurrentOrganizationReply'
+  /admin-api/v1/my/managed-modules:
+    get:
+      tags:
+        - AdminService
+      operationId: AdminService_ListManagedModules
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/api.admin.service.v1.ManagedModulesReply'
   /admin-api/v1/my/organizations:
     get:
       tags:
@@ -643,6 +715,65 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/api.admin.service.v1.OrganizationPermissionCatalogReply'
+  /admin-api/v1/platform/module-deployments:
+    get:
+      tags:
+        - AdminService
+      operationId: AdminService_GetModuleDeployments
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/api.admin.service.v1.ModuleDeploymentReply'
+    post:
+      tags:
+        - AdminService
+      operationId: AdminService_ManageModuleDeployment
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/api.admin.service.v1.ModuleDeploymentRequest'
+        required: true
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/api.admin.service.v1.ModuleDeploymentReply'
+  /admin-api/v1/platform/module-publications:
+    post:
+      tags:
+        - AdminService
+      operationId: AdminService_PublishModule
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/api.admin.service.v1.ModulePublicationRequest'
+        required: true
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/api.admin.service.v1.ModulePublicationReply'
+  /admin-api/v1/platform/modules:
+    get:
+      tags:
+        - AdminService
+      operationId: AdminService_GetModuleCatalog
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/api.admin.service.v1.ModuleCatalogReply'
   /admin-api/v1/platform/projection-sources:
     get:
       tags:
@@ -1505,6 +1636,86 @@ components:
             $ref: '#/components/schemas/api.admin.service.v1.CurrentUserMenuItem'
         createTime:
           type: string
+    api.admin.service.v1.DeploymentPlan:
+      type: object
+      properties:
+        environment:
+          type: string
+        node:
+          type: string
+        code:
+          type: string
+        version:
+          type: string
+        action:
+          type: string
+        previous:
+          type: string
+        digest:
+          type: string
+        artifact:
+          type: string
+        image:
+          type: string
+        database:
+          type: string
+        mode:
+          type: string
+        steps:
+          type: array
+          items:
+            $ref: '#/components/schemas/api.admin.service.v1.DeploymentStep'
+        blockers:
+          type: array
+          items:
+            type: string
+        permissions:
+          type: array
+          items:
+            type: string
+        revision:
+          type: string
+        owner:
+          type: string
+        port:
+          type: integer
+          format: int32
+    api.admin.service.v1.DeploymentStep:
+      type: object
+      properties:
+        action:
+          type: string
+        code:
+          type: string
+        version:
+          type: string
+        digest:
+          type: string
+        paths:
+          type: array
+          items:
+            type: string
+    api.admin.service.v1.DeploymentTask:
+      type: object
+      properties:
+        id:
+          type: string
+        plan:
+          $ref: '#/components/schemas/api.admin.service.v1.DeploymentPlan'
+        state:
+          type: string
+        step:
+          type: integer
+          format: int32
+        attempt:
+          type: integer
+          format: int32
+        reason:
+          type: string
+        actor:
+          type: string
+        updated:
+          type: string
     api.admin.service.v1.DeptListItem:
       type: object
       properties:
@@ -1546,6 +1757,14 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/api.admin.service.v1.CurrentUserMenuItem'
+        organizationId:
+          type: string
+        userId:
+          type: string
+        moduleFrontends:
+          type: array
+          items:
+            $ref: '#/components/schemas/api.admin.service.v1.ModuleFrontend'
     api.admin.service.v1.GetDeptListReply:
       type: object
       properties:
@@ -1719,6 +1938,26 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/api.admin.service.v1.UserRoleBindingItem'
+    api.admin.service.v1.ManagedModule:
+      type: object
+      properties:
+        code:
+          type: string
+        name:
+          type: string
+        version:
+          type: string
+    api.admin.service.v1.ManagedModulesReply:
+      type: object
+      properties:
+        platform:
+          type: boolean
+        organizationId:
+          type: string
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/api.admin.service.v1.ManagedModule'
     api.admin.service.v1.Meta:
       type: object
       properties:
@@ -1772,6 +2011,382 @@ components:
           type: boolean
         menuVisibleWithForbidden:
           type: boolean
+    api.admin.service.v1.ModuleAuthorizationChange:
+      type: object
+      properties:
+        target:
+          $ref: '#/components/schemas/api.admin.service.v1.ModuleAuthorizationQuery'
+        revision:
+          type: string
+        action:
+          type: string
+        preview:
+          type: boolean
+        permissions:
+          type: array
+          items:
+            type: string
+        role:
+          $ref: '#/components/schemas/api.admin.service.v1.ModuleRoleGrant'
+        member:
+          $ref: '#/components/schemas/api.admin.service.v1.ModuleMemberGrant'
+    api.admin.service.v1.ModuleAuthorizationQuery:
+      type: object
+      properties:
+        organizationId:
+          type: string
+        moduleCode:
+          type: string
+        version:
+          type: string
+    api.admin.service.v1.ModuleAuthorizationReply:
+      type: object
+      properties:
+        target:
+          $ref: '#/components/schemas/api.admin.service.v1.ModuleAuthorizationQuery'
+        revision:
+          type: string
+        state:
+          type: string
+        platform:
+          type: boolean
+        administrator:
+          type: boolean
+        operations:
+          type: array
+          items:
+            $ref: '#/components/schemas/api.admin.service.v1.ModuleOption'
+        permissions:
+          type: array
+          items:
+            type: string
+        users:
+          type: array
+          items:
+            $ref: '#/components/schemas/api.admin.service.v1.ModuleOption'
+        departments:
+          type: array
+          items:
+            $ref: '#/components/schemas/api.admin.service.v1.ModuleOption'
+        organizationRoles:
+          type: array
+          items:
+            $ref: '#/components/schemas/api.admin.service.v1.ModuleOption'
+        roles:
+          type: array
+          items:
+            $ref: '#/components/schemas/api.admin.service.v1.ModuleRoleGrant'
+        members:
+          type: array
+          items:
+            $ref: '#/components/schemas/api.admin.service.v1.ModuleMemberGrant'
+        published:
+          type: boolean
+    api.admin.service.v1.ModuleCatalogReply:
+      type: object
+      properties:
+        environment:
+          type: string
+        discoveryState:
+          type: string
+        observedAt:
+          type: string
+        modules:
+          type: array
+          items:
+            $ref: '#/components/schemas/api.admin.service.v1.ModuleReleaseItem'
+        services:
+          type: array
+          items:
+            $ref: '#/components/schemas/api.admin.service.v1.ServiceReleaseItem'
+    api.admin.service.v1.ModuleDelegation:
+      type: object
+      properties:
+        users:
+          type: array
+          items:
+            type: string
+        permissions:
+          type: array
+          items:
+            type: string
+        departments:
+          type: array
+          items:
+            type: string
+    api.admin.service.v1.ModuleDependencyItem:
+      type: object
+      properties:
+        kind:
+          type: string
+        code:
+          type: string
+        version:
+          type: string
+        operation:
+          type: string
+        required:
+          type: boolean
+        state:
+          type: string
+        healthy:
+          type: integer
+          format: int32
+    api.admin.service.v1.ModuleDeploymentReply:
+      type: object
+      properties:
+        plan:
+          $ref: '#/components/schemas/api.admin.service.v1.DeploymentPlan'
+        tasks:
+          type: array
+          items:
+            $ref: '#/components/schemas/api.admin.service.v1.DeploymentTask'
+        node:
+          type: string
+        online:
+          type: boolean
+        paused:
+          type: boolean
+        heartbeat:
+          type: string
+        environment:
+          type: string
+        database:
+          type: string
+        provision:
+          type: boolean
+        running:
+          type: array
+          items:
+            type: string
+    api.admin.service.v1.ModuleDeploymentRequest:
+      type: object
+      properties:
+        action:
+          type: string
+        code:
+          type: string
+        version:
+          type: string
+        notify:
+          type: boolean
+        mode:
+          type: string
+        digest:
+          type: string
+        task:
+          type: string
+        attempt:
+          type: integer
+          format: int32
+        node:
+          type: string
+    api.admin.service.v1.ModuleFrontend:
+      type: object
+      properties:
+        code:
+          type: string
+        version:
+          type: string
+        frontendVersion:
+          type: string
+        sdkVersion:
+          type: string
+        remoteName:
+          type: string
+        entryDigest:
+          type: string
+        publication:
+          type: string
+        revision:
+          type: string
+        pages:
+          type: array
+          items:
+            $ref: '#/components/schemas/api.admin.service.v1.ModulePage'
+    api.admin.service.v1.ModuleInvocation:
+      type: object
+      properties:
+        publication:
+          type: string
+        revision:
+          type: string
+        operation:
+          type: string
+        payload:
+          type: string
+    api.admin.service.v1.ModuleMemberGrant:
+      type: object
+      properties:
+        userId:
+          type: string
+        roles:
+          type: array
+          items:
+            type: string
+        expires:
+          type: string
+        state:
+          type: string
+        delegation:
+          $ref: '#/components/schemas/api.admin.service.v1.ModuleDelegation'
+        preview:
+          type: array
+          items:
+            $ref: '#/components/schemas/api.admin.service.v1.ModuleScopePreview'
+    api.admin.service.v1.ModuleOperationItem:
+      type: object
+      properties:
+        featureCode:
+          type: string
+        featureName:
+          type: string
+        permissionCode:
+          type: string
+        name:
+          type: string
+        pageKey:
+          type: string
+        dependencies:
+          type: array
+          items:
+            $ref: '#/components/schemas/api.admin.service.v1.ModuleDependencyItem'
+    api.admin.service.v1.ModuleOption:
+      type: object
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+    api.admin.service.v1.ModulePage:
+      type: object
+      properties:
+        name:
+          type: string
+        path:
+          type: string
+        expose:
+          type: string
+        permission:
+          type: string
+        grants:
+          type: array
+          items:
+            $ref: '#/components/schemas/api.admin.service.v1.ModulePageGrant'
+    api.admin.service.v1.ModulePageGrant:
+      type: object
+      properties:
+        code:
+          type: string
+        operations:
+          type: array
+          items:
+            type: string
+    api.admin.service.v1.ModulePublicationReply:
+      type: object
+      properties:
+        revision:
+          type: string
+        digest:
+          type: string
+        entryDigest:
+          type: string
+        routes:
+          type: array
+          items:
+            type: string
+        permissions:
+          type: array
+          items:
+            type: string
+        organizations:
+          type: integer
+          format: int32
+    api.admin.service.v1.ModulePublicationRequest:
+      type: object
+      properties:
+        code:
+          type: string
+        version:
+          type: string
+        action:
+          type: string
+        previous:
+          type: string
+        preview:
+          type: boolean
+        digest:
+          type: string
+        routesConfirmed:
+          type: boolean
+    api.admin.service.v1.ModuleReleaseItem:
+      type: object
+      properties:
+        code:
+          type: string
+        name:
+          type: string
+        version:
+          type: string
+        manifestDigest:
+          type: string
+        artifactDigest:
+          type: string
+        conflict:
+          type: boolean
+        frontendVersion:
+          type: string
+        operations:
+          type: array
+          items:
+            $ref: '#/components/schemas/api.admin.service.v1.ModuleOperationItem'
+        revision:
+          type: string
+        active:
+          type: boolean
+        historical:
+          type: boolean
+    api.admin.service.v1.ModuleResult:
+      type: object
+      properties:
+        payload:
+          type: string
+    api.admin.service.v1.ModuleRoleGrant:
+      type: object
+      properties:
+        id:
+          type: string
+        organizationRole:
+          type: string
+        name:
+          type: string
+        enabled:
+          type: boolean
+        permissions:
+          type: array
+          items:
+            type: string
+        scope:
+          type: string
+        departments:
+          type: array
+          items:
+            type: string
+    api.admin.service.v1.ModuleScopePreview:
+      type: object
+      properties:
+        permission:
+          type: string
+        all:
+          type: boolean
+        users:
+          type: array
+          items:
+            type: string
+        departments:
+          type: array
+          items:
+            type: string
     api.admin.service.v1.MyOrganizationItem:
       type: object
       properties:
@@ -1975,6 +2590,15 @@ components:
           type: array
           items:
             type: string
+    api.admin.service.v1.ServiceInstanceItem:
+      type: object
+      properties:
+        id:
+          type: string
+        artifactDigest:
+          type: string
+        healthy:
+          type: boolean
     api.admin.service.v1.ServiceRegistryItem:
       type: object
       properties:
@@ -1997,6 +2621,30 @@ components:
           type: string
         createTime:
           type: string
+    api.admin.service.v1.ServiceReleaseItem:
+      type: object
+      properties:
+        code:
+          type: string
+        version:
+          type: string
+        manifestDigest:
+          type: string
+        artifactDigest:
+          type: string
+        state:
+          type: string
+        healthy:
+          type: integer
+          format: int32
+        instances:
+          type: array
+          items:
+            $ref: '#/components/schemas/api.admin.service.v1.ServiceInstanceItem'
+        consumers:
+          type: array
+          items:
+            type: string
     api.admin.service.v1.SwitchCurrentOrganizationRequest:
       type: object
       properties:

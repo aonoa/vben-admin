@@ -96,6 +96,12 @@ function setupAccessGuard(router: Router) {
     }
 
     const userInfo = await generateAndApplyAccessRoutes(router);
+    if (
+      to.path.startsWith('/modules/') &&
+      router.resolve(to.path).name === 'FallbackNotFound'
+    ) {
+      return { path: preferences.app.defaultHomePath, replace: true };
+    }
     const redirectPath = (from.query.redirect ??
       (to.path === preferences.app.defaultHomePath
         ? userInfo.homePath || preferences.app.defaultHomePath

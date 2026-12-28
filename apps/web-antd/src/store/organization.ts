@@ -1,3 +1,5 @@
+import type { MyOrganizationItem } from '#/api/system/organization';
+
 import { computed, ref } from 'vue';
 
 import { defineStore } from 'pinia';
@@ -6,7 +8,7 @@ import {
   getMyOrganizations,
   switchCurrentOrganization,
 } from '#/api/system/organization';
-import type { MyOrganizationItem } from '#/api/system/organization';
+import { invalidateModules } from '#/module-host/session';
 
 export const useOrganizationStore = defineStore(
   'organization',
@@ -41,6 +43,7 @@ export const useOrganizationStore = defineStore(
       if (!organizationId || organizationId === currentOrganizationId.value) {
         return;
       }
+      invalidateModules();
       const reply = await switchCurrentOrganization(organizationId);
       currentOrganizationId.value =
         reply.currentOrganizationId || organizationId;
@@ -61,6 +64,7 @@ export const useOrganizationStore = defineStore(
     }
 
     function $reset() {
+      invalidateModules();
       organizations.value = [];
       currentOrganizationId.value = '';
       loading.value = false;

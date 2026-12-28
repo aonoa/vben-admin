@@ -12,6 +12,7 @@ import { defineStore } from 'pinia';
 
 import { getInfoApi, loginApi, logoutApi } from '#/api';
 import { $t } from '#/locales';
+import { invalidateModules } from '#/module-host/session';
 
 export const useAuthStore = defineStore('auth', () => {
   const accessStore = useAccessStore();
@@ -79,6 +80,7 @@ export const useAuthStore = defineStore('auth', () => {
   }
 
   async function logout(redirect: boolean = true) {
+    invalidateModules();
     try {
       await logoutApi();
     } catch {

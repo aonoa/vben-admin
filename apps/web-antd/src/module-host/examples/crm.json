@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "protocol_version": 1,
+  "module_code": "crm",
+  "module_version": "2.3.0",
+  "frontend_version": "1.6.0",
+  "sdk_version": ">=1.0.0 <2.0.0",
+  "remote_name": "crm_ui_1_6_0",
+  "pages": [
+    {
+      "route_name": "crm.contract.list",
+      "path": "/modules/crm/contracts",
+      "expose": "./Contracts",
+      "permission_code": "crm.contract.view",
+      "permissions": [
+        {
+          "permission_code": "crm.contract.view",
+          "public_operations": [
+            "contract.ListContracts",
+            "contract.GetContract"
+          ]
+        },
+        {
+          "permission_code": "crm.contract.approve",
+          "public_operations": ["contract.ApproveContract"]
+        }
+      ]
+    }
+  ]
+}
